@@ -52,10 +52,10 @@ describe("Command", function()
 		assert.are.same({}, YildunScanDB.probes)
 	end)
 
-	it("沒有指令觸發的探針時列出提示", function()
+	it("沒有指令觸發的實測項目時列出提示", function()
 		environment:fire("ADDON_LOADED", "Yildun")
 		run("probe whatever")
-		assert.is_truthy(string.find(environment:lastPrinted(), "沒有指令觸發的探針", 1, true))
+		assert.is_truthy(string.find(environment:lastPrinted(), "沒有指令觸發的實測項目", 1, true))
 	end)
 
 	it("未知指令印用法", function()

@@ -3,7 +3,7 @@
 
 ## Interface: 120107, 16001
 ## Title: Yildun Storage Probe
-## Notes: Yildun 的 SavedVariables 寫盤實測；測試用，平時不安裝
+## Notes: 實測 Yildun 的 SavedVariables 寫入檔案；測試用，平時不安裝
 ## Version: 0.0.1
 ## SavedVariables: YildunStorageProbeLadder, YildunStorageProbeSample
 ## X-License: Apache-2.0

@@ -171,7 +171,7 @@ describe("Driver", function()
 		assert.is_truthy(string.find(YildunScanDB.run.phases[3].detail, "boom%7Cx", 1, true))
 	end)
 
-	it("載入探針記下載入事件與插件資訊的回傳形", function()
+	it("載入實測項目記下載入事件與插件資訊的回傳形", function()
 		login()
 		local probes = YildunScanDB.probes
 		assert.are.equal("files", probes["addon-load/ADDON_LOADED"].note)

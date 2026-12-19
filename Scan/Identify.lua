@@ -124,7 +124,7 @@ function Identify.collectLoadedAddOns()
 		return nil, loaded
 	end
 	if addOnCount >= 1 then
-		-- pcall：探針要記下呼叫成功或失敗本身，失敗也是結果。
+		-- pcall：實測項目要記下呼叫成功或失敗本身，失敗也是結果。
 		ns.Registry.recordCall("addon-list", "GetAddOnInfo", ns.Registry.keepCode, pcall(getAddOnInfo, 1))
 		ns.Registry.recordCall("addon-list", "IsAddOnLoaded", ns.Registry.keepCode, pcall(isAddOnLoaded, 1))
 	end

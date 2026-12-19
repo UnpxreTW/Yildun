@@ -1,11 +1,11 @@
 -- SPDX-FileCopyrightText: 2026 Unpxre (GitHub: UnpxreTW)
 -- SPDX-License-Identifier: Apache-2.0
 
--- SavedVariables 寫盤實測：每次載入時寫入一組階梯字串與位元組樣本，登出後由開發機取回檔案，
+-- 實測 SavedVariables 寫入檔案：每次載入時寫入一組階梯字串與位元組樣本，登出後由開發機取回檔案，
 -- 查看客戶端寫出的檔案形狀（鍵的寫法、字串跳脫、數字格式）與單一字串可存的長度。
 -- 下次載入時先檢查上次寫下的資料是否完整讀回，結果記在 lastCheck。
 --
--- Note: 這些資料可能讓寫盤或下次載入失敗，所以放在獨立的插件與 SavedVariables 檔，壞了不連累 Yildun 自己的資料。
+-- Note: 這些資料可能讓寫入檔案或下次載入失敗，所以放在獨立的插件與 SavedVariables 檔，壞了不連累 Yildun 自己的資料。
 -- 宣告兩個變數名，順帶回答同一支插件的多個變數名是否寫進同一個檔。
 
 local addonName = ...

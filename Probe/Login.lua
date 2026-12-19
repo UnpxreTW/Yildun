@@ -1,7 +1,7 @@
 -- SPDX-FileCopyrightText: 2026 Unpxre (GitHub: UnpxreTW)
 -- SPDX-License-Identifier: Apache-2.0
 
--- 插件載入探針：記錄本插件以單一 toc 在這個客戶端是否載入、各載入事件抵達當下的載入階段，以及插件資訊函式的回傳形。
+-- 插件載入的實測項目：記錄本插件以單一 toc 在這個客戶端是否載入、各載入事件抵達當下的載入階段，以及插件資訊函式的回傳形。
 
 local _, ns = ...
 
@@ -15,7 +15,7 @@ ns.Driver.registerHandler("ADDON_LOADED", function(loadedName)
 	ns.Registry.recordFact(PROBE_NAME, "ADDON_LOADED", ns.stageAtEvent)
 	local getAddOnInfo = ns.resolveFunction("C_AddOns.GetAddOnInfo", "GetAddOnInfo")
 	if getAddOnInfo then
-		-- pcall：探針要記下呼叫成功或失敗本身，失敗也是結果。
+		-- pcall：實測項目要記下呼叫成功或失敗本身，失敗也是結果。
 		ns.Registry.recordCall(PROBE_NAME, "GetAddOnInfo", keepCode, pcall(getAddOnInfo, ns.addonName))
 	else
 		ns.Registry.recordFact(PROBE_NAME, "GetAddOnInfo", "absent")

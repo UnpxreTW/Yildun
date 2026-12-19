@@ -217,7 +217,7 @@ local function onUpdate(_, elapsedSeconds)
 	end
 end
 
----開始一趟完整探測：清掉舊的探測段（探針紀錄保留），之後逐畫格推進。
+---開始一趟完整探測：清掉舊的探測段（實測項目紀錄保留），之後逐畫格推進。
 ---@return boolean started 已有探測在跑時回 false
 function Driver.startScan()
 	if state then
@@ -274,7 +274,7 @@ Driver.registerHandler("ADDON_LOADED", function(loadedName)
 		return
 	end
 	YildunScanDB = ns.Store.attach(YildunScanDB)
-	-- 先留下事件抵達當下的階段，供之後登記的處理函式（載入探針）讀取。
+	-- 先留下事件抵達當下的階段，供之後登記的處理函式（載入實測項目）讀取。
 	ns.stageAtEvent = ns.loadStage
 	ns.loadStage = "addonLoaded"
 end)

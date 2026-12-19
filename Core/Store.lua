@@ -58,7 +58,7 @@ end
 
 ---接上 SavedVariables 載入的表並補齊必要欄位。
 ---
----Note: 紀錄格式版本不同的舊資料無法與新資料並存，就地清空（探針紀錄一併清掉）；就地清空讓全域與 `Store.database` 指向同一張表。
+---Note: 紀錄格式版本不同的舊資料無法與新資料並存，就地清空（實測項目紀錄一併清掉）；就地清空讓全域與 `Store.database` 指向同一張表。
 ---@param database any SavedVariables 載入的值；第一次執行時為 nil
 ---@return YildunScanDatabase
 function Store.attach(database)
@@ -82,7 +82,7 @@ function Store.attach(database)
 	return database
 end
 
----清掉探測段，保留探針紀錄；重跑探測前呼叫。
+---清掉探測段，保留實測項目紀錄；重跑探測前呼叫。
 function Store.resetScan()
 	local database = Store.database
 	database.client = nil

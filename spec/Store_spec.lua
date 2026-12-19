@@ -41,7 +41,7 @@ describe("Store", function()
 		assert.is_true(database.probes.kept.ok)
 	end)
 
-	it("重跑前只清探測段，保留探針紀錄", function()
+	it("重跑前只清探測段，保留實測項目紀錄", function()
 		local database = Store.attach({ formatVersion = 1, probes = { kept = { ok = true } }, complete = true })
 		database.client = { buildKey = "x" }
 		database.run = {}
@@ -54,7 +54,7 @@ describe("Store", function()
 		assert.is_true(database.probes.kept.ok)
 	end)
 
-	it("清空時連探針紀錄一起清，表的身分不變", function()
+	it("清空時連實測項目紀錄一起清，表的身分不變", function()
 		local database = Store.attach({ formatVersion = 1, probes = { kept = { ok = true } } })
 		Store.clear()
 		assert.are.equal(database, Store.database)

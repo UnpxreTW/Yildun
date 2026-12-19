@@ -13,7 +13,7 @@ ns.FORMAT_VERSION = 1
 ---載入階段："loading" → "files"（全部檔案執行完）→ "addonLoaded" → "login"。
 ns.loadStage = "loading"
 ---@type string|nil
----最近一次載入事件抵達、階段尚未推進前的值；載入探針讀這個。
+---最近一次載入事件抵達、階段尚未推進前的值；載入實測項目讀這個。
 ns.stageAtEvent = nil
 ---@type string[]
 ---本插件與伴隨插件自己建的全域；開發機比對時據此剔除。
@@ -21,8 +21,8 @@ ns.OWN_GLOBALS = {
 	"Yildun", -- 對外 API 表
 	"YildunScanDB", -- 探測資料（SavedVariables）
 	"SLASH_YILDUN1", -- 斜線指令
-	"YildunStorageProbeLadder", -- 寫盤實測插件的階梯字串（SavedVariables）
-	"YildunStorageProbeSample", -- 寫盤實測插件的位元組樣本（SavedVariables）
+	"YildunStorageProbeLadder", -- 實測寫入檔案用插件的階梯字串（SavedVariables）
+	"YildunStorageProbeSample", -- 實測寫入檔案用插件的位元組樣本（SavedVariables）
 }
 
 local function indexTable(container, key)

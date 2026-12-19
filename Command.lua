@@ -12,9 +12,9 @@ ns.Command = Command
 ---@type table<string, fun(arguments: string[])>
 local commandProbes = {}
 
----登記一個由 `/yildun probe <名稱>` 觸發的探針。
+---登記一個由 `/yildun probe <名稱>` 觸發的實測項目。
 ---
----Important: 會暫時改動遊戲設定的探針只能經這裡明示觸發（登入時自動跑的那一輪不碰設定）；
+---Important: 會暫時改動遊戲設定的實測項目只能經這裡明示觸發（登入時自動跑的那一輪不碰設定）；
 ---改動前把原值記進 YildunScanDB、跑完即還原，殘留的原值在下次登入時先還原。
 ---@param name string
 ---@param run fun(arguments: string[])
@@ -24,11 +24,11 @@ end
 
 local function printUsage()
 	ns.print("用法：")
-	ns.print("/yildun scan：重跑完整探測（探針紀錄保留）")
+	ns.print("/yildun scan：重跑完整探測（實測項目紀錄保留）")
 	ns.print("/yildun scan status：印各階段狀態與各段大小")
 	ns.print("/yildun scan clear：清空探測資料")
 	ns.print("/yildun has <路徑>：印某個全域路徑的型別，例 C_AddOns.GetAddOnInfo")
-	ns.print("/yildun probe <名稱>：跑一個指令觸發的探針")
+	ns.print("/yildun probe <名稱>：跑一個指令觸發的實測項目")
 end
 
 ---印目前的探測狀態。
@@ -87,9 +87,9 @@ local function runProbe(arguments)
 		end
 		table.sort(names)
 		if #names == 0 then
-			ns.print("目前沒有指令觸發的探針。")
+			ns.print("目前沒有指令觸發的實測項目。")
 		else
-			ns.print("可用的探針：" .. table.concat(names, "、"))
+			ns.print("可用的實測項目：" .. table.concat(names, "、"))
 		end
 		return
 	end

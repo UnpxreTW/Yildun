@@ -4,7 +4,7 @@
 -- 紀錄編碼與 chunk 累積。純 Lua，不碰遊戲 API，可離線測試。
 --
 -- 寫進 SavedVariables 的字串只含可列印 ASCII，且不含雙引號、反斜線與換行，
--- 因此不依賴客戶端寫盤時的跳脫方式。格式：
+-- 因此不依賴客戶端寫入檔案時的跳脫方式。格式：
 --   chunk  ＝ 若干筆 record，每筆以 ";" 結尾
 --   record ＝ 以 "|" 分隔的 field
 --   field  ＝ atom、path 或 number
