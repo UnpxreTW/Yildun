@@ -1,0 +1,266 @@
+-- SPDX-FileCopyrightText: 2026 Unpxre (GitHub: UnpxreTW)
+-- SPDX-License-Identifier: Apache-2.0
+
+-- 探針紀錄的唯一出口：把原始回傳轉成只含型別、個數與值類別的紀錄。
+--
+-- Important: 探針不保存讀到的值。例外只有三種：布林、結構性代碼（例：原因碼、列舉數值）、客戶端識別欄；
+-- 要保存哪些位置的值由呼叫端以 keepValue 指定。角色名、伺服器名、GUID、帳號、金額、物品與信件內容一律不存。
+
+local _, ns = ...
+
+---@class YildunProbeRecord
+---@field probe string 描述性代號，例 "addon-load"
+---@field case string 子情境，例 "GetAddOnInfo"
+---@field seenCount integer 這個鍵被記過幾次
+---@field variants? string 與最後一筆不同的舊結果摘要，至多 4 個、以分號相接
+---@field ok boolean 保護呼叫是否成功
+---@field errorText? string 失敗訊息（經 `Encode.errorText`）
+---@field returnCount? integer
+---@field returnTypes? string 各回傳的 type()，以逗號相接
+---@field shapes? string 各回傳的值類別，以逗號相接
+---@field keys? string 第一個回傳為表時的「欄位名:型別」，以逗號相接；不含值
+---@field values? string keepValue 允許保存的值（經 `Encode.atom`），其餘位置寫 "-"，以逗號相接
+---@field note? string 經 `Encode.atom`
+
+---@class YildunRegistry
+local Registry = {}
+ns.Registry = Registry
+
+---一筆紀錄保留的舊結果摘要數。
+Registry.MAXIMUM_VARIANTS = 4
+---表的欄位名最多記幾個。
+Registry.MAXIMUM_KEYS = 64
+
+local function isSecret(value)
+	local isSecretValue = ns.lookup("issecretvalue")
+	if type(isSecretValue) == "function" then
+		-- pcall：判斷函式可能對特定型別拋錯，拋錯時改問下一個判斷函式。
+		local ok, secret = pcall(isSecretValue, value)
+		if ok and secret == true then
+			return true
+		end
+	end
+	local canAccessValue = ns.lookup("canaccessvalue")
+	if type(canAccessValue) == "function" then
+		-- pcall：同上，拋錯時當作可讀取。
+		local ok, accessible = pcall(canAccessValue, value)
+		if ok and accessible == false then
+			return true
+		end
+	end
+	return false
+end
+
+local function isZero(value)
+	return value == 0
+end
+
+local function isEmpty(value)
+	return #value == 0
+end
+
+local function countFields(container)
+	local count = 0
+	for _ in pairs(container) do
+		count = count + 1
+	end
+	return count
+end
+
+---把一個值轉成值類別；不保留值本身。
+---@param value any
+---@return string shape "nil"、"secret"、"true"／"false"、"zero"／"nonzero"、"empty"／"nonempty"、"table:<欄位數>" 或型別名
+function Registry.shape(value)
+	if value == nil then
+		return "nil"
+	end
+	if isSecret(value) then
+		return "secret"
+	end
+	local valueType = type(value)
+	if valueType == "boolean" then
+		return tostring(value)
+	end
+	-- 以下的比較、長度與走訪都包在 pcall 內：受限的值可能在這些操作上拋錯，拋錯時只記型別名。
+	if valueType == "number" then
+		local ok, zero = pcall(isZero, value)
+		if ok then
+			return zero and "zero" or "nonzero"
+		end
+	elseif valueType == "string" then
+		local ok, empty = pcall(isEmpty, value)
+		if ok then
+			return empty and "empty" or "nonempty"
+		end
+	elseif valueType == "table" then
+		local ok, count = pcall(countFields, value)
+		if ok then
+			return "table:" .. count
+		end
+	end
+	return valueType
+end
+
+local function keyName(key)
+	local keyType = type(key)
+	if keyType == "string" or keyType == "number" then
+		return ns.Encode.atom(tostring(key))
+	end
+	-- 其他型別的鍵轉字串會帶記憶體位址，每次登入都不同，只記型別名。
+	return "<" .. keyType .. ">"
+end
+
+local function collectKeys(container)
+	local keys = {}
+	for key, value in pairs(container) do
+		keys[#keys + 1] = keyName(key) .. ":" .. type(value)
+	end
+	-- 先全部排序再截斷：讓同一個表每次得到同一串文字，免得走訪順序不同被誤判成結果改變。
+	table.sort(keys)
+	local kept = {}
+	for index = 1, math.min(#keys, Registry.MAXIMUM_KEYS) do
+		kept[index] = keys[index]
+	end
+	return table.concat(kept, ",")
+end
+
+---表的「欄位名:型別」清單；不含值。
+---@param container table
+---@return string|nil keys 走訪失敗時為 nil
+function Registry.keysOf(container)
+	-- pcall：受限的表在走訪時可能拋錯。
+	local ok, keys = pcall(collectKeys, container)
+	if ok then
+		return keys
+	end
+	return nil
+end
+
+---keepValue 的常用形：布林、數字與全大寫加底線的代碼（例：原因碼）保存值，其餘只記型別。
+---@param _ integer 回傳位置
+---@param value any
+---@return boolean
+function Registry.keepCode(_, value)
+	local valueType = type(value)
+	if valueType == "boolean" or valueType == "number" then
+		return true
+	end
+	return valueType == "string" and string.find(value, "^[A-Z_]+$") ~= nil
+end
+
+local function encodeKeptValue(keepValue, index, value)
+	if keepValue(index, value) then
+		return ns.Encode.atom(tostring(value))
+	end
+	return "-"
+end
+
+local function summarize(record)
+	local parts = {}
+	parts[1] = tostring(record.ok)
+	parts[2] = record.returnTypes or ""
+	parts[3] = record.shapes or ""
+	parts[4] = record.keys or ""
+	parts[5] = record.values or ""
+	parts[6] = record.errorText or ""
+	parts[7] = record.note or ""
+	return table.concat(parts, "|")
+end
+
+local function appendVariant(variants, summary)
+	local list = {}
+	if type(variants) == "string" then
+		for item in string.gmatch(variants, "[^;]+") do
+			list[#list + 1] = item
+		end
+	end
+	list[#list + 1] = summary
+	while #list > Registry.MAXIMUM_VARIANTS do
+		table.remove(list, 1)
+	end
+	return table.concat(list, ";")
+end
+
+---保存一筆紀錄：同一個「代號/子情境」只留最後一筆，結果改變時把上一筆的摘要接進 variants。
+---@param probe string
+---@param case string
+---@param record table
+function Registry.store(probe, case, record)
+	local database = ns.Store.database
+	if not database then
+		return
+	end
+	record.probe = ns.Encode.atom(probe)
+	record.case = ns.Encode.atom(case)
+	record.seenCount = 1
+	local key = record.probe .. "/" .. record.case
+	local previous = database.probes[key]
+	if type(previous) == "table" then
+		record.seenCount = (tonumber(previous.seenCount) or 0) + 1
+		record.variants = previous.variants
+		local previousSummary = summarize(previous)
+		if previousSummary ~= summarize(record) then
+			record.variants = appendVariant(previous.variants, previousSummary)
+		end
+	end
+	database.probes[key] = record
+end
+
+---記一筆不帶回傳值的事實，例「收到某事件」。
+---@param probe string
+---@param case string
+---@param note? string
+---@return YildunProbeRecord
+function Registry.recordFact(probe, case, note)
+	local record = {}
+	record.ok = true
+	if note ~= nil then
+		record.note = ns.Encode.atom(note)
+	end
+	Registry.store(probe, case, record)
+	return record
+end
+
+---記一次保護呼叫的結果。用法：`Registry.recordCall(probe, case, keepValue, pcall(func, ...))`。
+---@param probe string
+---@param case string
+---@param keepValue? fun(index: integer, value: any): boolean 回 true 的位置才保存值
+---@param ok boolean pcall 的第一個回傳
+---@param ... any pcall 的其餘回傳
+---@return YildunProbeRecord
+function Registry.recordCall(probe, case, keepValue, ok, ...)
+	local record = {}
+	record.ok = ok == true
+	if not record.ok then
+		local message = ...
+		record.errorText = ns.Encode.errorText(message)
+		Registry.store(probe, case, record)
+		return record
+	end
+	local count = select("#", ...)
+	local results = { ... }
+	local types = {}
+	local shapes = {}
+	local values = {}
+	for index = 1, count do
+		local value = results[index]
+		types[index] = type(value)
+		shapes[index] = Registry.shape(value)
+		if keepValue then
+			-- pcall：判斷或轉字串時遇到受限的值會拋錯，拋錯時不保存。
+			local kept, encoded = pcall(encodeKeptValue, keepValue, index, value)
+			values[index] = kept and encoded or "-"
+		end
+	end
+	record.returnCount = count
+	record.returnTypes = table.concat(types, ",")
+	record.shapes = table.concat(shapes, ",")
+	if keepValue then
+		record.values = table.concat(values, ",")
+	end
+	if type(results[1]) == "table" then
+		record.keys = Registry.keysOf(results[1])
+	end
+	Registry.store(probe, case, record)
+	return record
+end

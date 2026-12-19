@@ -1,0 +1,20 @@
+# SPDX-FileCopyrightText: 2026 Unpxre (GitHub: UnpxreTW)
+# SPDX-License-Identifier: Apache-2.0
+
+## Interface: 120107, 16001
+## Title: Yildun
+## Notes: Armillary 開發用除錯工具：API 探測
+## Version: 0.0.1
+## SavedVariables: YildunScanDB
+## X-License: Apache-2.0
+
+Core/Namespace.lua
+Core/Encode.lua
+Core/Store.lua
+Core/Driver.lua
+Probe/Registry.lua
+Scan/Identify.lua
+Scan/FormatSample.lua
+Probe/Login.lua
+Command.lua
+API.lua

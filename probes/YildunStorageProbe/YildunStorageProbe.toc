@@ -1,0 +1,11 @@
+# SPDX-FileCopyrightText: 2026 Unpxre (GitHub: UnpxreTW)
+# SPDX-License-Identifier: Apache-2.0
+
+## Interface: 120107, 16001
+## Title: Yildun Storage Probe
+## Notes: Yildun 的 SavedVariables 寫盤實測；測試用，平時不安裝
+## Version: 0.0.1
+## SavedVariables: YildunStorageProbeLadder, YildunStorageProbeSample
+## X-License: Apache-2.0
+
+YildunStorageProbe.lua
