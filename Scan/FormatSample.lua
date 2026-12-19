@@ -4,11 +4,11 @@
 -- 格式樣本：一組固定的數字、atom 與路徑，以遊戲內的 Lua 執行期編碼後寫進 formatSample 段。
 -- 開發機把這段與離線測試的預期文字逐字比對，即可確認遊戲內的數字格式化與編碼結果和離線環境一致。
 
-local _, ns = ...
+local _, private = ...
 
 ---@class YildunFormatSample
 local FormatSample = {}
-ns.FormatSample = FormatSample
+private.FormatSample = FormatSample
 
 local function sampleNumbers()
 	return { 0, 1, -1, 0.5, 0.1, 1 / 3, 2 ^ 53, -2 ^ 53, 1e300, 1e-5, 123456789012 }
@@ -29,7 +29,7 @@ end
 ---建出格式樣本段。
 ---@return YildunSection
 function FormatSample.buildSection()
-	local Encode = ns.Encode
+	local Encode = private.Encode
 	local writer = Encode.newSectionWriter()
 	for _, value in ipairs(sampleNumbers()) do
 		writer:addRecord({ "number", Encode.number(value) })
@@ -45,10 +45,10 @@ function FormatSample.buildSection()
 	return writer:finish()
 end
 
-ns.Driver.registerPhase("formatSample", function()
+private.Driver.registerPhase("formatSample", function()
 	local units = {}
 	units[1] = function()
-		ns.Store.writeSection("formatSample", FormatSample.buildSection())
+		private.Store.writeSection("formatSample", FormatSample.buildSection())
 	end
 	return units
 end)

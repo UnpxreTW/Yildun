@@ -3,11 +3,11 @@
 
 -- 斜線指令 /yildun。
 
-local _, ns = ...
+local _, private = ...
 
 ---@class YildunCommand
 local Command = {}
-ns.Command = Command
+private.Command = Command
 
 ---@type table<string, fun(arguments: string[])>
 local commandProbes = {}
@@ -23,30 +23,30 @@ function Command.registerProbe(name, run)
 end
 
 local function printUsage()
-	ns.print("用法：")
-	ns.print("/yildun scan：重跑完整探測（實測項目紀錄保留）")
-	ns.print("/yildun scan status：印各階段狀態與各段大小")
-	ns.print("/yildun scan clear：清空探測資料")
-	ns.print("/yildun has <路徑>：印某個全域路徑的型別，例 C_AddOns.GetAddOnInfo")
-	ns.print("/yildun probe <名稱>：跑一個指令觸發的實測項目")
+	private.print("用法：")
+	private.print("/yildun scan：重跑完整探測（實測項目紀錄保留）")
+	private.print("/yildun scan status：印各階段狀態與各段大小")
+	private.print("/yildun scan clear：清空探測資料")
+	private.print("/yildun has <路徑>：印某個全域路徑的型別，例 C_AddOns.GetAddOnInfo")
+	private.print("/yildun probe <名稱>：跑一個指令觸發的實測項目")
 end
 
 ---印目前的探測狀態。
 function Command.printStatus()
-	local database = ns.Store.database
-	local runInfo = database and database.run
-	if not runInfo then
-		ns.print("尚無探測紀錄。")
+	local database = private.Store.database
+	local runInformation = database and database.run
+	if not runInformation then
+		private.print("尚無探測紀錄。")
 		return
 	end
 	local client = database.client
 	local buildKey = client and client.buildKey or "unknown"
 	local completeText = database.complete and "完成" or "未完成"
-	if ns.Driver.isScanning() then
+	if private.Driver.isScanning() then
 		completeText = "進行中"
 	end
-	ns.print("build " .. buildKey .. "：" .. completeText)
-	for _, phase in ipairs(runInfo.phases) do
+	private.print("build " .. buildKey .. "：" .. completeText)
+	for _, phase in ipairs(runInformation.phases) do
 		local line = phase.name .. "：" .. phase.status .. "、" .. phase.frames .. " 個畫格"
 		if phase.elapsedMilliseconds then
 			line = line .. "、" .. string.format("%.1f", phase.elapsedMilliseconds) .. " 毫秒"
@@ -54,7 +54,7 @@ function Command.printStatus()
 		if phase.detail then
 			line = line .. "、" .. phase.detail
 		end
-		ns.print(line)
+		private.print(line)
 	end
 	local names = {}
 	for name in pairs(database.sections) do
@@ -63,7 +63,7 @@ function Command.printStatus()
 	table.sort(names)
 	for _, name in ipairs(names) do
 		local section = database.sections[name]
-		ns.print(name .. "：" .. section.recordCount .. " 筆、" .. section.byteCount .. " 位元組")
+		private.print(name .. "：" .. section.recordCount .. " 筆、" .. section.byteCount .. " 位元組")
 	end
 end
 
@@ -74,7 +74,7 @@ function Command.printType(path)
 		printUsage()
 		return
 	end
-	ns.print(path .. "：" .. type(ns.lookupPath(path)))
+	private.print(path .. "：" .. type(private.lookupPath(path)))
 end
 
 local function runProbe(arguments)
@@ -87,9 +87,9 @@ local function runProbe(arguments)
 		end
 		table.sort(names)
 		if #names == 0 then
-			ns.print("目前沒有指令觸發的實測項目。")
+			private.print("目前沒有指令觸發的實測項目。")
 		else
-			ns.print("可用的實測項目：" .. table.concat(names, "、"))
+			private.print("可用的實測項目：" .. table.concat(names, "、"))
 		end
 		return
 	end
@@ -98,15 +98,15 @@ end
 
 local function runScanCommand(option)
 	if option == "" then
-		if not ns.Driver.startScan() then
-			ns.print("探測進行中，等完成後再試。")
+		if not private.Driver.startScan() then
+			private.print("探測進行中，等完成後再試。")
 		end
 	elseif option == "status" then
 		Command.printStatus()
 	elseif option == "clear" then
-		ns.Driver.stopScan()
-		ns.Store.clear()
-		ns.print("探測資料已清空。")
+		private.Driver.stopScan()
+		private.Store.clear()
+		private.print("探測資料已清空。")
 	else
 		printUsage()
 	end
@@ -115,8 +115,8 @@ end
 ---處理一行斜線指令的參數。
 ---@param message string|nil
 function Command.handle(message)
-	if not ns.Store.database then
-		ns.print("插件尚未載入完成。")
+	if not private.Store.database then
+		private.print("插件尚未載入完成。")
 		return
 	end
 	local arguments = {}
@@ -135,7 +135,7 @@ function Command.handle(message)
 	end
 end
 
-local slashCommands = ns.lookup("SlashCmdList")
+local slashCommands = private.lookup("SlashCmdList")
 if type(slashCommands) == "table" then
 	SLASH_YILDUN1 = "/yildun"
 	slashCommands.YILDUN = Command.handle

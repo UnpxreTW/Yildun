@@ -3,13 +3,13 @@
 
 -- YildunScanDB 的建立、清除與段寫入。
 
-local _, ns = ...
+local _, private = ...
 
 ---@class YildunTypedValue
 ---@field type string type() 的結果；查無該函式時為 "absent"、呼叫失敗時為 "error"
 ---@field value? string|number|boolean 只在型別為字串、數字、布林或 "error" 時保存；字串一律先經 `Encode.atom`
 
----@class YildunClientInfo
+---@class YildunClientInformation
 ---@field buildKey string 版本字串與 build 號組成的識別鍵；判斷這個 build 是否已探測過
 ---@field buildInfoCount integer select("#", GetBuildInfo())
 ---@field buildInfo YildunTypedValue[] GetBuildInfo() 的全部回傳，依位置
@@ -23,7 +23,7 @@ local _, ns = ...
 ---@field elapsedMilliseconds? number 沒有計時函式時不記
 ---@field frames integer 用掉的畫格數
 
----@class YildunRunInfo
+---@class YildunRunInformation
 ---@field startedAt number
 ---@field finishedAt? number
 ---@field phases YildunPhaseStatus[] 依執行順序
@@ -37,15 +37,15 @@ local _, ns = ...
 ---@class YildunScanDatabase
 ---@field formatVersion integer 紀錄格式版本
 ---@field addonVersion string
----@field client? YildunClientInfo
----@field run? YildunRunInfo
+---@field client? YildunClientInformation
+---@field run? YildunRunInformation
 ---@field sections table<string, YildunSection> 鍵＝段名
 ---@field probes table<string, YildunProbeRecord> 鍵＝「代號/子情境」，同鍵覆寫
 ---@field complete boolean 整趟探測跑完才設為 true；缺或 false＝中途中斷
 
 ---@class YildunStore
 local Store = {}
-ns.Store = Store
+private.Store = Store
 
 ---@type YildunScanDatabase|nil
 Store.database = nil
@@ -64,11 +64,11 @@ end
 function Store.attach(database)
 	if type(database) ~= "table" then
 		database = {}
-	elseif database.formatVersion ~= ns.FORMAT_VERSION then
+	elseif database.formatVersion ~= private.FORMAT_VERSION then
 		wipe(database)
 	end
-	database.formatVersion = ns.FORMAT_VERSION
-	database.addonVersion = ns.VERSION
+	database.formatVersion = private.FORMAT_VERSION
+	database.addonVersion = private.VERSION
 	if type(database.sections) ~= "table" then
 		database.sections = {}
 	end

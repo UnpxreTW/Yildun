@@ -176,9 +176,9 @@ describe("Driver", function()
 		local probes = YildunScanDB.probes
 		assert.are.equal("files", probes["addon-load/ADDON_LOADED"].note)
 		assert.are.equal("addonLoaded", probes["addon-load/PLAYER_LOGIN"].note)
-		local info = probes["addon-load/GetAddOnInfo"]
-		assert.is_true(info.ok)
-		assert.are.equal(7, info.returnCount)
-		assert.are.equal("-,-,-,true,INSECURE,INSECURE,false", info.values)
+		local addOnInformation = probes["addon-load/GetAddOnInfo"]
+		assert.is_true(addOnInformation.ok)
+		assert.are.equal(7, addOnInformation.returnCount)
+		assert.are.equal("-,-,-,true,INSECURE,INSECURE,false", addOnInformation.values)
 	end)
 end)

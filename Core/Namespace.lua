@@ -3,21 +3,21 @@
 
 -- 插件命名空間：版本常數與跨檔共用的全域查詢工具。
 
-local addonName, ns = ...
+local addonName, private = ...
 
-ns.addonName = addonName
-ns.VERSION = "0.0.1"
+private.addonName = addonName
+private.VERSION = "0.0.1"
 -- 探測資料的紀錄格式版本；格式一改就加一，開發機的讀取端依此選解碼器。
-ns.FORMAT_VERSION = 1
+private.FORMAT_VERSION = 1
 ---@type "loading"|"files"|"addonLoaded"|"login"
 ---載入階段："loading" → "files"（全部檔案執行完）→ "addonLoaded" → "login"。
-ns.loadStage = "loading"
+private.loadStage = "loading"
 ---@type string|nil
 ---最近一次載入事件抵達、階段尚未推進前的值；載入實測項目讀這個。
-ns.stageAtEvent = nil
+private.stageAtEvent = nil
 ---@type string[]
 ---本插件與伴隨插件自己建的全域；開發機比對時據此剔除。
-ns.OWN_GLOBALS = {
+private.OWN_GLOBALS = {
 	"Yildun", -- 對外 API 表
 	"YildunScanDB", -- 探測資料（SavedVariables）
 	"SLASH_YILDUN1", -- 斜線指令
@@ -34,10 +34,10 @@ end
 ---Important: 未證實存在的全域一律經這裡查，不直接寫出名稱；直接寫出的名稱在客戶端沒有時，整支插件會在載入階段拋錯。
 ---@param name string 全域名
 ---@return any value 不存在或讀取失敗時為 nil
-function ns.lookup(name)
+function private.lookup(name)
 	-- pcall：受限物件的讀取可能拋錯，讀不到一律當作不存在。
-	local ok, value = pcall(indexTable, _G, name)
-	if ok then
+	local succeeded, value = pcall(indexTable, _G, name)
+	if succeeded then
 		return value
 	end
 	return nil
@@ -46,7 +46,7 @@ end
 ---以點分路徑查全域，例 `C_AddOns.GetAddOnInfo`。
 ---@param path string 點分路徑
 ---@return any value 任一段不存在、不是表或讀取失敗時為 nil
-function ns.lookupPath(path)
+function private.lookupPath(path)
 	local value = _G
 	local segmentCount = 0
 	for segment in string.gmatch(path, "[^%.]+") do
@@ -54,8 +54,8 @@ function ns.lookupPath(path)
 			return nil
 		end
 		-- pcall：受限物件或帶 metatable 的表在讀取時可能拋錯，讀不到一律當作不存在。
-		local ok, child = pcall(indexTable, value, segment)
-		if not ok then
+		local succeeded, child = pcall(indexTable, value, segment)
+		if not succeeded then
 			return nil
 		end
 		value = child
@@ -71,13 +71,13 @@ end
 ---@param path string 點分路徑，例 `C_AddOns.GetAddOnInfo`
 ---@param fallbackName? string 舊的全域函式名，例 `GetAddOnInfo`
 ---@return function|nil
-function ns.resolveFunction(path, fallbackName)
-	local value = ns.lookupPath(path)
+function private.resolveFunction(path, fallbackName)
+	local value = private.lookupPath(path)
 	if type(value) == "function" then
 		return value
 	end
 	if fallbackName then
-		value = ns.lookup(fallbackName)
+		value = private.lookup(fallbackName)
 		if type(value) == "function" then
 			return value
 		end
@@ -87,8 +87,8 @@ end
 
 ---目前的 Unix 時間（秒）；客戶端沒有 `time` 時回 0。
 ---@return number
-function ns.now()
-	local timeFunction = ns.lookup("time")
+function private.now()
+	local timeFunction = private.lookup("time")
 	if type(timeFunction) == "function" then
 		return timeFunction()
 	end
@@ -97,6 +97,6 @@ end
 
 ---在聊天視窗印一行帶插件名的訊息。
 ---@param message string
-function ns.print(message)
+function private.print(message)
 	print("Yildun：" .. message)
 end

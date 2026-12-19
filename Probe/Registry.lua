@@ -6,7 +6,7 @@
 -- Important: 實測項目不保存讀到的值。例外只有三種：布林、結構性代碼（例：原因碼、列舉數值）、客戶端識別欄；
 -- 要保存哪些位置的值由呼叫端以 keepValue 指定。角色名、伺服器名、GUID、帳號、金額、物品與信件內容一律不存。
 
-local _, ns = ...
+local _, private = ...
 
 ---@class YildunProbeRecord
 ---@field probe string 描述性代號，例 "addon-load"
@@ -24,7 +24,7 @@ local _, ns = ...
 
 ---@class YildunRegistry
 local Registry = {}
-ns.Registry = Registry
+private.Registry = Registry
 
 ---一筆紀錄保留的舊結果摘要數。
 Registry.MAXIMUM_VARIANTS = 4
@@ -32,19 +32,19 @@ Registry.MAXIMUM_VARIANTS = 4
 Registry.MAXIMUM_KEYS = 64
 
 local function isSecret(value)
-	local isSecretValue = ns.lookup("issecretvalue")
+	local isSecretValue = private.lookup("issecretvalue")
 	if type(isSecretValue) == "function" then
 		-- pcall：判斷函式可能對特定型別拋錯，拋錯時改問下一個判斷函式。
-		local ok, secret = pcall(isSecretValue, value)
-		if ok and secret == true then
+		local succeeded, secret = pcall(isSecretValue, value)
+		if succeeded and secret == true then
 			return true
 		end
 	end
-	local canAccessValue = ns.lookup("canaccessvalue")
+	local canAccessValue = private.lookup("canaccessvalue")
 	if type(canAccessValue) == "function" then
 		-- pcall：同上，拋錯時當作可讀取。
-		local ok, accessible = pcall(canAccessValue, value)
-		if ok and accessible == false then
+		local succeeded, accessible = pcall(canAccessValue, value)
+		if succeeded and accessible == false then
 			return true
 		end
 	end
@@ -83,18 +83,18 @@ function Registry.shape(value)
 	end
 	-- 以下的比較、長度與走訪都包在 pcall 內：受限的值可能在這些操作上拋錯，拋錯時只記型別名。
 	if valueType == "number" then
-		local ok, zero = pcall(isZero, value)
-		if ok then
+		local succeeded, zero = pcall(isZero, value)
+		if succeeded then
 			return zero and "zero" or "nonzero"
 		end
 	elseif valueType == "string" then
-		local ok, empty = pcall(isEmpty, value)
-		if ok then
+		local succeeded, empty = pcall(isEmpty, value)
+		if succeeded then
 			return empty and "empty" or "nonempty"
 		end
 	elseif valueType == "table" then
-		local ok, count = pcall(countFields, value)
-		if ok then
+		local succeeded, count = pcall(countFields, value)
+		if succeeded then
 			return "table:" .. count
 		end
 	end
@@ -104,7 +104,7 @@ end
 local function keyName(key)
 	local keyType = type(key)
 	if keyType == "string" or keyType == "number" then
-		return ns.Encode.atom(tostring(key))
+		return private.Encode.atom(tostring(key))
 	end
 	-- 其他型別的鍵轉字串會帶記憶體位址，每次登入都不同，只記型別名。
 	return "<" .. keyType .. ">"
@@ -129,8 +129,8 @@ end
 ---@return string|nil keys 走訪失敗時為 nil
 function Registry.keysOf(container)
 	-- pcall：受限的表在走訪時可能拋錯。
-	local ok, keys = pcall(collectKeys, container)
-	if ok then
+	local succeeded, keys = pcall(collectKeys, container)
+	if succeeded then
 		return keys
 	end
 	return nil
@@ -150,7 +150,7 @@ end
 
 local function encodeKeptValue(keepValue, index, value)
 	if keepValue(index, value) then
-		return ns.Encode.atom(tostring(value))
+		return private.Encode.atom(tostring(value))
 	end
 	return "-"
 end
@@ -186,12 +186,12 @@ end
 ---@param case string
 ---@param record table
 function Registry.store(probe, case, record)
-	local database = ns.Store.database
+	local database = private.Store.database
 	if not database then
 		return
 	end
-	record.probe = ns.Encode.atom(probe)
-	record.case = ns.Encode.atom(case)
+	record.probe = private.Encode.atom(probe)
+	record.case = private.Encode.atom(case)
 	record.seenCount = 1
 	local key = record.probe .. "/" .. record.case
 	local previous = database.probes[key]
@@ -215,25 +215,25 @@ function Registry.recordFact(probe, case, note)
 	local record = {}
 	record.ok = true
 	if note ~= nil then
-		record.note = ns.Encode.atom(note)
+		record.note = private.Encode.atom(note)
 	end
 	Registry.store(probe, case, record)
 	return record
 end
 
----記一次保護呼叫的結果。用法：`Registry.recordCall(probe, case, keepValue, pcall(func, ...))`。
+---記一次保護呼叫的結果。用法：`Registry.recordCall(probe, case, keepValue, pcall(probedFunction, ...))`。
 ---@param probe string
 ---@param case string
 ---@param keepValue? fun(index: integer, value: any): boolean 回 true 的位置才保存值
----@param ok boolean pcall 的第一個回傳
+---@param succeeded boolean pcall 的第一個回傳
 ---@param ... any pcall 的其餘回傳
 ---@return YildunProbeRecord
-function Registry.recordCall(probe, case, keepValue, ok, ...)
+function Registry.recordCall(probe, case, keepValue, succeeded, ...)
 	local record = {}
-	record.ok = ok == true
+	record.ok = succeeded == true
 	if not record.ok then
 		local message = ...
-		record.errorText = ns.Encode.errorText(message)
+		record.errorText = private.Encode.errorText(message)
 		Registry.store(probe, case, record)
 		return record
 	end

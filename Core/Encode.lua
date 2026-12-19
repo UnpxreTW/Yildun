@@ -12,11 +12,11 @@
 --   path   ＝ 以 "/" 相接的 atom；數字鍵寫成 "#" 後接數字
 --   number ＝ "%.17g" 格式化的數字文字，另有 "nan"、"inf"、"-inf"
 
-local _, ns = ...
+local _, private = ...
 
 ---@class YildunEncode
 local Encode = {}
-ns.Encode = Encode
+private.Encode = Encode
 
 ---每個 chunk 累積到約 32 KiB 就收尾；單一紀錄超過上限時自成一個 chunk。
 Encode.CHUNK_LIMIT_BYTES = 32 * 1024

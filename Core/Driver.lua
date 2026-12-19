@@ -3,11 +3,11 @@
 
 -- 事件框架與分批驅動：把探測拆成階段與工作單位，每個畫格只用固定的時間預算，進入戰鬥即暫停。
 
-local _, ns = ...
+local _, private = ...
 
 ---@class YildunDriver
 local Driver = {}
-ns.Driver = Driver
+private.Driver = Driver
 
 ---每畫格的時間預算（毫秒）。
 Driver.FRAME_BUDGET_MILLISECONDS = 4
@@ -56,11 +56,11 @@ end
 ---@return (fun(): number)|nil clock
 ---@return string source "debugprofilestop"、"GetTimePreciseSec" 或 "unitCount"
 function Driver.resolveClock()
-	local profileStop = ns.lookup("debugprofilestop")
+	local profileStop = private.lookup("debugprofilestop")
 	if type(profileStop) == "function" then
 		return profileStop, "debugprofilestop"
 	end
-	local preciseSeconds = ns.lookup("GetTimePreciseSec")
+	local preciseSeconds = private.lookup("GetTimePreciseSec")
 	if type(preciseSeconds) == "function" then
 		local function clock()
 			return preciseSeconds() * 1000
@@ -71,13 +71,13 @@ function Driver.resolveClock()
 end
 
 local function isInCombat()
-	local inCombatLockdown = ns.lookup("InCombatLockdown")
+	local inCombatLockdown = private.lookup("InCombatLockdown")
 	if type(inCombatLockdown) ~= "function" then
 		return false
 	end
 	-- pcall：判斷失敗時當作不在戰鬥中，不讓探測卡死。
-	local ok, inCombat = pcall(inCombatLockdown)
-	return ok and inCombat == true
+	local succeeded, inCombat = pcall(inCombatLockdown)
+	return succeeded and inCombat == true
 end
 
 ---目前是否有探測在跑。
@@ -98,12 +98,12 @@ local function endPhase(status, message)
 	phaseStatus.name = state.phase.name
 	phaseStatus.status = status
 	if message ~= nil then
-		phaseStatus.detail = ns.Encode.errorText(message)
+		phaseStatus.detail = private.Encode.errorText(message)
 	end
 	phaseStatus.elapsedMilliseconds = elapsedSince(state.phaseStartedAt)
 	phaseStatus.frames = state.frames - state.phaseStartFrame + 1
-	local runInfo = ns.Store.database.run
-	runInfo.phases[#runInfo.phases + 1] = phaseStatus
+	local runInformation = private.Store.database.run
+	runInformation.phases[#runInformation.phases + 1] = phaseStatus
 	state.phaseIndex = state.phaseIndex + 1
 	state.phase = nil
 	state.units = nil
@@ -115,8 +115,8 @@ local function beginPhase(phase)
 	state.phaseStartFrame = state.frames
 	state.unitIndex = 1
 	-- pcall：一個階段建不出工作單位只算該階段失敗，後面的階段照跑。
-	local ok, units = pcall(phase.buildUnits)
-	if not ok then
+	local succeeded, units = pcall(phase.buildUnits)
+	if not succeeded then
 		endPhase("failed", units)
 	elseif type(units) ~= "table" then
 		endPhase("failed", "buildUnits did not return a table")
@@ -126,16 +126,16 @@ local function beginPhase(phase)
 end
 
 local function finishScan()
-	local database = ns.Store.database
-	local runInfo = database.run
+	local database = private.Store.database
+	local runInformation = database.run
 	local phaseStatus = {}
 	phaseStatus.name = "finalize"
 	phaseStatus.status = "done"
 	phaseStatus.frames = 1
-	runInfo.phases[#runInfo.phases + 1] = phaseStatus
-	runInfo.finishedAt = ns.now()
-	runInfo.frames = state.frames
-	runInfo.elapsedMilliseconds = elapsedSince(state.startedAt)
+	runInformation.phases[#runInformation.phases + 1] = phaseStatus
+	runInformation.finishedAt = private.now()
+	runInformation.frames = state.frames
+	runInformation.elapsedMilliseconds = elapsedSince(state.startedAt)
 	database.complete = true
 	state = nil
 	local sectionCount = 0
@@ -144,8 +144,8 @@ local function finishScan()
 		sectionCount = sectionCount + 1
 		byteCount = byteCount + section.byteCount
 	end
-	local summary = sectionCount .. " 段、" .. byteCount .. " 位元組、" .. runInfo.frames .. " 個畫格"
-	ns.print("探測完成（" .. summary .. "），可以登出了。")
+	local summary = sectionCount .. " 段、" .. byteCount .. " 位元組、" .. runInformation.frames .. " 個畫格"
+	private.print("探測完成（" .. summary .. "），可以登出了。")
 end
 
 ---執行下一個工作單位；回傳 true 表示整趟探測已結束。
@@ -166,8 +166,8 @@ local function runNextUnit()
 	end
 	state.unitIndex = state.unitIndex + 1
 	-- pcall：一個工作單位失敗只算該階段失敗，後面的階段照跑。
-	local ok, message = pcall(unit)
-	if not ok then
+	local succeeded, message = pcall(unit)
+	if not succeeded then
 		endPhase("failed", message)
 	end
 	return false
@@ -204,7 +204,7 @@ local function onUpdate(_, elapsedSeconds)
 			if isInCombat() then
 				-- 戰鬥中不開始，等戰鬥結束後的下一輪倒數。
 				autoScanCountdownSeconds = Driver.AUTO_SCAN_DELAY_SECONDS
-			elseif not state and not ns.Store.isCompleteForBuild(ns.Identify.buildKey()) then
+			elseif not state and not private.Store.isCompleteForBuild(private.Identify.buildKey()) then
 				Driver.startScan()
 			end
 		end
@@ -223,32 +223,32 @@ function Driver.startScan()
 	if state then
 		return false
 	end
-	local database = ns.Store.database
+	local database = private.Store.database
 	if not database then
 		return false
 	end
 	-- 手動開始時取消自動探測的倒數，免得倒數到期後再跑一趟。
 	autoScanCountdownSeconds = nil
-	ns.Store.resetScan()
+	private.Store.resetScan()
 	local clock, clockSource = Driver.resolveClock()
-	local runInfo = {}
-	runInfo.startedAt = ns.now()
-	runInfo.phases = {}
-	runInfo.ownGlobals = ns.OWN_GLOBALS
-	runInfo.budget = {}
-	runInfo.budget.clockSource = clockSource
-	runInfo.budget.frameBudgetMilliseconds = Driver.FRAME_BUDGET_MILLISECONDS
-	runInfo.budget.unitsPerFrameWithoutClock = Driver.UNITS_PER_FRAME_WITHOUT_CLOCK
-	runInfo.budget.hasDebugProfileStop = type(ns.lookup("debugprofilestop")) == "function"
-	runInfo.budget.hasGetTimePreciseSec = type(ns.lookup("GetTimePreciseSec")) == "function"
-	database.run = runInfo
+	local runInformation = {}
+	runInformation.startedAt = private.now()
+	runInformation.phases = {}
+	runInformation.ownGlobals = private.OWN_GLOBALS
+	runInformation.budget = {}
+	runInformation.budget.clockSource = clockSource
+	runInformation.budget.frameBudgetMilliseconds = Driver.FRAME_BUDGET_MILLISECONDS
+	runInformation.budget.unitsPerFrameWithoutClock = Driver.UNITS_PER_FRAME_WITHOUT_CLOCK
+	runInformation.budget.hasDebugProfileStop = type(private.lookup("debugprofilestop")) == "function"
+	runInformation.budget.hasGetTimePreciseSec = type(private.lookup("GetTimePreciseSec")) == "function"
+	database.run = runInformation
 	state = {}
 	state.clock = clock
 	state.startedAt = clock and clock()
 	state.frames = 0
 	state.phaseIndex = 1
 	frame:SetScript("OnUpdate", onUpdate)
-	ns.print("探測開始，期間可能短暫卡頓。")
+	private.print("探測開始，期間可能短暫卡頓。")
 	return true
 end
 
@@ -262,7 +262,7 @@ local function scheduleAutoScan()
 	if state or autoScanCountdownSeconds then
 		return
 	end
-	if ns.Store.isCompleteForBuild(ns.Identify.buildKey()) then
+	if private.Store.isCompleteForBuild(private.Identify.buildKey()) then
 		return
 	end
 	autoScanCountdownSeconds = Driver.AUTO_SCAN_DELAY_SECONDS
@@ -270,22 +270,22 @@ local function scheduleAutoScan()
 end
 
 Driver.registerHandler("ADDON_LOADED", function(loadedName)
-	if loadedName ~= ns.addonName then
+	if loadedName ~= private.addonName then
 		return
 	end
-	YildunScanDB = ns.Store.attach(YildunScanDB)
+	YildunScanDB = private.Store.attach(YildunScanDB)
 	-- 先留下事件抵達當下的階段，供之後登記的處理函式（載入實測項目）讀取。
-	ns.stageAtEvent = ns.loadStage
-	ns.loadStage = "addonLoaded"
+	private.stageAtEvent = private.loadStage
+	private.loadStage = "addonLoaded"
 end)
 
 Driver.registerHandler("PLAYER_LOGIN", function()
-	ns.stageAtEvent = ns.loadStage
-	ns.loadStage = "login"
+	private.stageAtEvent = private.loadStage
+	private.loadStage = "login"
 end)
 
 Driver.registerHandler("PLAYER_ENTERING_WORLD", function()
-	if ns.Store.database then
+	if private.Store.database then
 		scheduleAutoScan()
 	end
 end)
