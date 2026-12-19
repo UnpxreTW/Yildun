@@ -1,0 +1,5 @@
+.DS_Store
+
+# 發佈打包產物
+*.zip
+/.release/

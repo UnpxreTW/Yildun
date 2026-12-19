@@ -1,0 +1,15 @@
+# REUSE 設定：批次涵蓋無法掛 inline SPDX header 的設定與文件檔。
+# 已掛 header 的 .lua 原始碼不在此列；授權全文見 LICENSES/Apache-2.0.txt。
+version = 1
+
+[[annotations]]
+path = [
+	".gitignore",
+	"docs/CODEOWNERS",
+	"docs/SECURITY.md",
+	"NOTICE",
+	"README.md",
+]
+precedence = "aggregate"
+SPDX-FileCopyrightText = "2026 Unpxre (GitHub: UnpxreTW)"
+SPDX-License-Identifier = "Apache-2.0"
