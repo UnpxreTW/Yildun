@@ -1,0 +1,33 @@
+# SPDX-FileCopyrightText: 2026 Unpxre (GitHub: UnpxreTW)
+# SPDX-License-Identifier: Apache-2.0
+
+name: CI
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      # 本倉庫為 SHA-256 物件格式；actions/checkout 自 v6.0.3 起支援（v4／v5 取不到 SHA-256 commit）。
+      - uses: actions/checkout@v7
+      # 格式檢查排在安裝 Lua 之前：Lua 會裝進工作目錄，之後的步驟一律只檢查 git 追蹤的檔。
+      - name: 安裝 StyLua 2.7.0
+        uses: JohnnyMorganz/stylua-action@v4
+        with:
+          token: ${{ secrets.GITHUB_TOKEN }}
+          version: 2.7.0
+          args: false
+      - name: StyLua 格式檢查
+        run: git ls-files -z -- '*.lua' | xargs -0 stylua --check
+      - name: 安裝 Lua 5.1.5
+        uses: leafo/gh-actions-lua@v10
+        with:
+          luaVersion: "5.1.5"
+      - name: 語法檢查
+        run: git ls-files -- '*.lua' | lua tools/CheckSyntax.lua
