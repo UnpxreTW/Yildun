@@ -14,12 +14,6 @@ jobs:
   reuse:
     runs-on: ubuntu-latest
     steps:
-      # 本倉庫為 SHA-256 物件格式；actions/checkout 以 SHA-1 建本機倉庫、取不到 SHA-256 的 commit，改手動取出。
-      - name: Checkout (SHA-256)
-        run: |
-          git init --object-format=sha256 .
-          git remote add origin "https://github.com/${GITHUB_REPOSITORY}.git"
-          git fetch --depth 1 origin "${GITHUB_SHA}"
-          git checkout --detach FETCH_HEAD
-          git log -1 --format='%H %s'
+      # 本倉庫為 SHA-256 物件格式；actions/checkout 自 v6.0.3 起支援（v4／v5 取不到 SHA-256 commit）。
+      - uses: actions/checkout@v7
       - uses: fsfe/reuse-action@v6
