@@ -1,0 +1,12 @@
+# SPDX-FileCopyrightText: 2026 Unpxre (GitHub: UnpxreTW)
+# SPDX-License-Identifier: Apache-2.0
+
+# StyLua 的輸出即格式基準；CI 以 stylua --check 驗。
+column_width = 120
+line_endings = "Unix"
+indent_type = "Tabs"
+# indent_type 為 Tabs 時，本值只用於計算行寬：一個 tab 計 1 格。
+indent_width = 1
+quote_style = "AutoPreferDouble"
+call_parentheses = "Always"
+collapse_simple_statement = "Never"
