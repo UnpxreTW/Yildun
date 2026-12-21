@@ -31,3 +31,6 @@ jobs:
           luaVersion: "5.1.5"
       - name: 語法檢查
         run: git ls-files -- '*.lua' | lua tools/CheckSyntax.lua
+      - name: toc 檢查
+        run: |
+          git ls-files -- '*.lua' | lua tools/CheckToc.lua Yildun.toc tools/
