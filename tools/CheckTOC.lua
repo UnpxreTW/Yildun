@@ -2,7 +2,7 @@
 -- SPDX-License-Identifier: Apache-2.0
 
 -- toc 檢查：必要欄位都在、列出的檔都存在、toc 所在目錄內的 Lua 原始檔都列在 toc 內。
--- 用法：git ls-files -- '*.lua' | lua tools/CheckToc.lua <toc 路徑> [不列入檢查的路徑前綴 ...]
+-- 用法：git ls-files -- '*.lua' | lua tools/CheckTOC.lua <toc 路徑> [不列入檢查的路徑前綴 ...]
 -- 標準輸入是以 repo 根為起點的 Lua 檔路徑，一行一個；路徑前綴同樣以 repo 根為起點。
 
 local REQUIRED_FIELDS = { "Interface", "Title" }
@@ -10,7 +10,7 @@ local BACKSLASH = string.char(92)
 
 local tocPath = arg[1]
 if not tocPath then
-	print("用法：lua tools/CheckToc.lua <toc 路徑> [不列入檢查的路徑前綴 ...]")
+	print("用法：lua tools/CheckTOC.lua <toc 路徑> [不列入檢查的路徑前綴 ...]")
 	os.exit(64)
 end
 local excludedPrefixes = {}
