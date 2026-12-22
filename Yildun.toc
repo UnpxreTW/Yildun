@@ -9,4 +9,5 @@
 ## X-License: Apache-2.0
 
 Core/Namespace.lua
+Core/Encode.lua
 API.lua
