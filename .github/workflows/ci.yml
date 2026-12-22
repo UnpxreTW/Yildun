@@ -16,7 +16,7 @@ jobs:
     steps:
       # 本倉庫為 SHA-256 物件格式；actions/checkout 自 v6.0.3 起支援（v4／v5 取不到 SHA-256 commit）。
       - uses: actions/checkout@v7
-      # 格式檢查排在安裝 Lua 之前：Lua 會裝進工作目錄，之後的步驟一律只檢查 git 追蹤的檔。
+      # 格式檢查排在安裝 Lua 之前：Lua 與 LuaRocks 會裝進工作目錄，之後的步驟一律只檢查 git 追蹤的檔。
       - name: 安裝 StyLua 2.7.0
         uses: JohnnyMorganz/stylua-action@v4
         with:
@@ -29,8 +29,14 @@ jobs:
         uses: leafo/gh-actions-lua@v10
         with:
           luaVersion: "5.1.5"
+      - name: 安裝 LuaRocks
+        uses: leafo/gh-actions-luarocks@v4
+      - name: 安裝 busted 2.3.0
+        run: luarocks install busted 2.3.0
       - name: 語法檢查
         run: git ls-files -- '*.lua' | lua tools/CheckSyntax.lua
       - name: toc 檢查
         run: |
-          git ls-files -- '*.lua' | lua tools/CheckTOC.lua Yildun.toc tools/
+          git ls-files -- '*.lua' | lua tools/CheckTOC.lua Yildun.toc spec/ tools/
+      - name: 測試
+        run: busted spec
