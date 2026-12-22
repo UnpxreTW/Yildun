@@ -33,4 +33,4 @@ jobs:
         run: git ls-files -- '*.lua' | lua tools/CheckSyntax.lua
       - name: toc 檢查
         run: |
-          git ls-files -- '*.lua' | lua tools/CheckToc.lua Yildun.toc tools/
+          git ls-files -- '*.lua' | lua tools/CheckTOC.lua Yildun.toc tools/
