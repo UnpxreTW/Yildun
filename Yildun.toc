@@ -10,4 +10,5 @@
 
 Core/Namespace.lua
 Core/Encode.lua
+Core/Store.lua
 API.lua
