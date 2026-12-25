@@ -30,7 +30,7 @@ describe("Registry", function()
 	end)
 
 	describe("shape", function()
-		it("只回值類別、不回值", function()
+		it("只回值類別，布林以外不回值本身", function()
 			assert.are.equal("nil", Registry.shape(nil))
 			assert.are.equal("true", Registry.shape(true))
 			assert.are.equal("zero", Registry.shape(0))
@@ -155,7 +155,7 @@ describe("Registry", function()
 			end
 		end)
 
-		it("keepCode 只保存布林、數字與全大寫代碼", function()
+		it("keepCode 只保存布林、數字與只由大寫字母與底線組成的代碼", function()
 			local keepCode = Registry.keepCode
 			local record = Registry.recordCall("unit", "info", keepCode, true, "Name", true, "DEMAND_LOADED")
 			assert.are.equal("-,true,DEMAND_LOADED", record.values)

@@ -147,7 +147,7 @@ function Registry.keysOf(container)
 	return nil
 end
 
----keepValue 的常用形：布林、數字與只由大寫字母與底線組成的代碼（例：原因碼）保存值，其餘只記型別。
+---keepValue 的常用形：布林、數字與只由大寫字母與底線組成的代碼（例：原因碼）保存值，其餘不保存值。
 ---
 ---Warning: 不看數字與代碼的意義，不可用在會回傳金額、物品編號或名稱的函式上。
 ---@param _ integer 回傳位置
