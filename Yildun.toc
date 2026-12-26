@@ -11,5 +11,6 @@
 Core/Namespace.lua
 Core/Encode.lua
 Core/Store.lua
+Core/Driver.lua
 Probe/Registry.lua
 API.lua
