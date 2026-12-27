@@ -57,9 +57,11 @@ describe("FormatSample", function()
 			return YildunScanDB.complete
 		end, 100)
 		assert.is_true(YildunScanDB.complete)
-		local phase = YildunScanDB.run.phases[1]
-		assert.are.equal("formatSample", phase.name)
-		assert.are.equal("done", phase.status)
+		local statuses = {}
+		for _, phase in ipairs(YildunScanDB.run.phases) do
+			statuses[phase.name] = phase.status
+		end
+		assert.are.equal("done", statuses.formatSample)
 		assert.are.same({ table.concat(EXPECTED_RECORDS) }, YildunScanDB.sections.formatSample.chunks)
 	end)
 end)
