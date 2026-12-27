@@ -28,6 +28,9 @@ local MANAGED_GLOBALS = {
 	"GetExpansionLevel",
 	"IsTestBuild",
 	"C_AddOns",
+	"GetNumAddOns",
+	"GetAddOnInfo",
+	"IsAddOnLoaded",
 	"debugprofilestop",
 	"GetTimePreciseSec",
 	"InCombatLockdown",
@@ -125,7 +128,7 @@ function Environment:install()
 		if not addOn then
 			return nil
 		end
-		return addOn.name, addOn.name, "notes", true, "INSECURE", "INSECURE", false
+		return addOn.name, addOn.name, "NOTES", true, "INSECURE", "INSECURE", false
 	end
 	_G.C_AddOns.IsAddOnLoaded = function(nameOrIndex)
 		local addOn = environment:findAddOn(nameOrIndex)
