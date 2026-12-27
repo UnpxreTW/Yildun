@@ -16,15 +16,8 @@ Identify.UNKNOWN_BUILD_KEY = "unknown"
 -- 其他識別值：以呼叫函式取得者。這些值不一定只由客戶端版本決定，判斷版本一律用 buildKey。
 local IDENTITY_FUNCTIONS = { "GetLocale", "GetCurrentRegion", "GetExpansionLevel", "IsTestBuild" }
 
--- GetAddOnInfo 的前三個回傳是插件名、標題與說明，實測項目紀錄不保存它們的值。
-local ADDON_TEXT_RETURN_COUNT = 3
-
 local function pack(...)
 	return { count = select("#", ...), ... }
-end
-
-local function keepAddOnCode(index, value)
-	return index > ADDON_TEXT_RETURN_COUNT and private.Registry.keepCode(index, value)
 end
 
 ---把一個值轉成可寫進存檔的型別與值：字串經 `Encode.atom`，數字與布林原樣（非有限數字轉成文字）。
@@ -135,8 +128,9 @@ function Identify.collectLoadedAddOns()
 		return nil, loaded
 	end
 	if addOnCount >= 1 then
+		local keepValue = private.Registry.keepAddOnInformationCode
 		-- pcall：實測項目要記下呼叫成功或失敗本身，失敗也是結果。
-		private.Registry.recordCall("addon-list", "GetAddOnInfo", keepAddOnCode, pcall(getAddOnInfo, 1))
+		private.Registry.recordCall("addon-list", "GetAddOnInfo", keepValue, pcall(getAddOnInfo, 1))
 		private.Registry.recordCall("addon-list", "IsAddOnLoaded", nil, pcall(isAddOnLoaded, 1))
 	end
 	for index = 1, addOnCount do

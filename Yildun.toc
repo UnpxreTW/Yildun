@@ -15,4 +15,5 @@ Core/Driver.lua
 Probe/Registry.lua
 Scan/Identify.lua
 Scan/FormatSample.lua
+Probe/Login.lua
 API.lua
