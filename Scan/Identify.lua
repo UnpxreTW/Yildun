@@ -9,6 +9,10 @@ local _, private = ...
 local Identify = {}
 private.Identify = Identify
 
+---@type string
+---讀不到版本時的識別鍵；不代表任何一個 build。
+Identify.UNKNOWN_BUILD_KEY = "unknown"
+
 -- 其他識別值：以呼叫函式取得者。這些值不一定只由客戶端版本決定，判斷版本一律用 buildKey。
 local IDENTITY_FUNCTIONS = { "GetLocale", "GetCurrentRegion", "GetExpansionLevel", "IsTestBuild" }
 
@@ -57,16 +61,16 @@ local function absentValue()
 end
 
 ---這個 build 的識別鍵：版本字串與 build 號，例 `12.0.7-65000`。
----@return string buildKey GetBuildInfo 不存在或呼叫失敗時為 "unknown"
+---@return string buildKey GetBuildInfo 不存在或呼叫失敗時為 `Identify.UNKNOWN_BUILD_KEY`
 function Identify.buildKey()
 	local getBuildInfo = private.lookup("GetBuildInfo")
 	if type(getBuildInfo) ~= "function" then
-		return "unknown"
+		return Identify.UNKNOWN_BUILD_KEY
 	end
 	-- pcall：識別失敗不該擋住探測本身，失敗時退回固定字串。
 	local succeeded, version, build = pcall(getBuildInfo)
 	if not succeeded then
-		return "unknown"
+		return Identify.UNKNOWN_BUILD_KEY
 	end
 	return private.Encode.atom(tostring(version) .. "-" .. tostring(build))
 end

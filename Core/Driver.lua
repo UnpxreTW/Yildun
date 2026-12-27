@@ -13,6 +13,8 @@ private.Driver = Driver
 Driver.FRAME_BUDGET_MILLISECONDS = 4
 ---客戶端沒有可用的計時函式時，每畫格執行的步數；建出工作單位、執行一個工作單位、結束階段各算一步。
 Driver.UNITS_PER_FRAME_WITHOUT_CLOCK = 300
+---進入世界後等幾秒才自動探測。
+Driver.AUTO_SCAN_DELAY_SECONDS = 5
 
 ---@class YildunPhase
 ---@field name string
@@ -25,6 +27,10 @@ local handlers = {}
 local frame = CreateFrame("Frame")
 -- 進行中的探測；nil＝沒有在跑。
 local state = nil
+-- 自動探測倒數剩餘的秒數；nil＝沒有在倒數。
+local autoScanCountdownSeconds = nil
+-- 這次載入後是否已開始或中止過探測；是的話不再自動探測，免得每次換地圖都重跑。
+local hasScanBeenRequested = false
 
 ---登記一個階段；階段依登記順序執行，整趟結束時固定補記一筆 finalize。
 ---@param name string
@@ -205,16 +211,32 @@ local function step()
 	end
 end
 
-local function onUpdate()
+local function advanceAutoScanCountdown(elapsedSeconds)
+	autoScanCountdownSeconds = autoScanCountdownSeconds - elapsedSeconds
+	if autoScanCountdownSeconds > 0 then
+		return
+	end
+	if isInCombat() then
+		-- 戰鬥中不開始，重新倒數。
+		autoScanCountdownSeconds = Driver.AUTO_SCAN_DELAY_SECONDS
+		return
+	end
+	Driver.startScan()
+end
+
+local function onUpdate(_, elapsedSeconds)
+	if autoScanCountdownSeconds then
+		advanceAutoScanCountdown(elapsedSeconds)
+	end
 	if state then
 		step()
 	end
-	if not state then
+	if not state and not autoScanCountdownSeconds then
 		frame:SetScript("OnUpdate", nil)
 	end
 end
 
----開始一趟完整探測：清掉舊的探測結果（實測項目紀錄保留），之後逐畫格推進。
+---開始一趟完整探測：清掉舊的探測結果（實測項目紀錄保留），之後逐畫格推進；自動探測的倒數一併取消。
 ---@return boolean started 已有探測在跑、或資料表尚未接上時回 false
 function Driver.startScan()
 	if state then
@@ -224,6 +246,8 @@ function Driver.startScan()
 	if not database then
 		return false
 	end
+	autoScanCountdownSeconds = nil
+	hasScanBeenRequested = true
 	private.Store.resetScan()
 	local clock, clockSource = Driver.resolveClock()
 	local runInformation = {}
@@ -247,12 +271,20 @@ function Driver.startScan()
 	return true
 end
 
----中止進行中的探測；資料保持未完成狀態。
+---中止進行中的探測，資料保持未完成狀態；自動探測的倒數一併取消，重新載入前不再自動探測。
 ---
 ---Important: 只能在工作單位以外呼叫（例：斜線指令）；工作單位要中止自己的階段時直接拋錯。
 ---Important: 探測中要呼叫 `Store.clear` 時必須先呼叫本函式，否則進行中的探測會找不到自己的執行紀錄。
 function Driver.stopScan()
 	state = nil
+	autoScanCountdownSeconds = nil
+	hasScanBeenRequested = true
+end
+
+local function isCurrentBuildScanned()
+	local buildKey = private.Identify.buildKey()
+	-- 讀不到版本時無法確認存檔來自同一個 build，當作尚未探測。
+	return buildKey ~= private.Identify.UNKNOWN_BUILD_KEY and private.Store.isCompleteForBuild(buildKey)
 end
 
 Driver.registerHandler("ADDON_LOADED", function(loadedName)
@@ -268,6 +300,14 @@ end)
 Driver.registerHandler("PLAYER_LOGIN", function()
 	private.stageAtEvent = private.loadStage
 	private.loadStage = "login"
+end)
+
+Driver.registerHandler("PLAYER_ENTERING_WORLD", function()
+	if hasScanBeenRequested or autoScanCountdownSeconds or isCurrentBuildScanned() then
+		return
+	end
+	autoScanCountdownSeconds = Driver.AUTO_SCAN_DELAY_SECONDS
+	frame:SetScript("OnUpdate", onUpdate)
 end)
 
 frame:SetScript("OnEvent", function(_, event, ...)
