@@ -13,4 +13,5 @@ Core/Encode.lua
 Core/Store.lua
 Core/Driver.lua
 Probe/Registry.lua
+Scan/FormatSample.lua
 API.lua

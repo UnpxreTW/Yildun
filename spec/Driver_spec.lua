@@ -46,7 +46,8 @@ describe("Driver", function()
 		environment:install()
 		environment:addAddOn("Yildun", true)
 		environment:addAddOn("SomeOtherAddOn", false)
-		namespace = environment:loadAddOn("Yildun.toc", "Yildun")
+		-- 不載入 Scan/ 的探測階段：這裡的階段清單、步數與畫格數只由各測試自己登記的階段決定。
+		namespace = environment:loadAddOn("Yildun.toc", "Yildun", "Scan/")
 		Driver = namespace.Driver
 	end)
 

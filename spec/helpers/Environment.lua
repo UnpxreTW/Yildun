@@ -173,13 +173,15 @@ end
 ---讀 toc 的檔案清單，依序以 (插件名, 命名空間) 執行；回傳命名空間。
 ---@param tocPath string
 ---@param addonName string
+---@param excludedPrefix? string 不執行 toc 內以此開頭的檔，例 `Scan/`
 ---@return table namespace
-function Environment:loadAddOn(tocPath, addonName)
+function Environment:loadAddOn(tocPath, addonName, excludedPrefix)
 	local directory = string.match(tocPath, "^(.*)/[^/]*$")
 	local namespace = {}
 	for rawLine in io.lines(tocPath) do
 		local line = string.match(rawLine, "^%s*(.-)%s*$")
-		if line ~= "" and string.sub(line, 1, 1) ~= "#" then
+		local isExcluded = excludedPrefix ~= nil and string.sub(line, 1, #excludedPrefix) == excludedPrefix
+		if line ~= "" and string.sub(line, 1, 1) ~= "#" and not isExcluded then
 			local path = directory and directory .. "/" .. line or line
 			local chunk = assert(loadfile(path))
 			chunk(addonName, namespace)
