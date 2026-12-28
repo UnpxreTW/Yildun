@@ -7,14 +7,15 @@ Armillary 魔獸世界插件組的開發除錯工具。它記下遊戲客戶端�
 ## 裝了會做什麼
 
 - **自動探測**：「探測」就是查詢上面說的版本資訊與基本行為，分成幾個階段，把結果記進存檔。進入世界 5 秒後，若目前的遊戲版本還沒有探測過，就自動做一次。一個畫格（畫面更新一次的時間）做不完時會分到後面的畫格繼續，可能短暫卡頓；戰鬥中不會開始，進行到一半遇到戰鬥也會暫停。
-- **載入時的紀錄**：Yildun 每次載入（登入遊戲或重新載入介面）時，另外記下登入過程的先後順序，以及遊戲怎麼回報 Yildun 的插件資訊。這類紀錄叫「實測項目」。
+- **載入時的紀錄**：Yildun 每次載入（登入遊戲或重新載入介面）時，另外記下登入過程的先後順序，以及遊戲怎麼回報 Yildun 的插件資訊。這是下面說的「實測項目」的一種。
+- **實測項目**：記下遊戲實際的行為，例如事件發生的先後、呼叫某個功能時怎麼回應，和探測結果分開保存。有的在載入時記，有的在探測時記；設計上也可以由指令觸發，目前還沒有這種。
 - **聊天視窗**：探測開始與完成時各印一行訊息。其他時候只有輸入指令才會印訊息。
 
 什麼時候會再自動探測：
 
 - **不會**：同一個遊戲版本已經探測完成。探測的個別階段失敗也算完成。
 - **會**：遊戲改版後、上次沒有跑完，或讀不到遊戲版本。新結果會取代舊結果。
-- 每次載入至多自動探測一次；想再跑一次，用 `/yildun scan`。
+- **次數**：每次載入至多自動探測一次；想再跑一次，用 `/yildun scan`。
 
 沒有設定選項或視窗。
 
@@ -61,6 +62,7 @@ Armillary 魔獸世界插件組的開發除錯工具。它記下遊戲客戶端�
 - **寫什麼**：約 8 MiB 的固定測試資料，每次整份換新、不會累積；不含角色、伺服器或帳號資料。這些資料可能讓遊戲寫不出或讀不回存檔；它只寫在 `YildunStorageProbe` 自己的存檔，和 Yildun 的存檔分開。
 - **安裝**：把 `probes/YildunStorageProbe/` 整個資料夾複製到 `Interface/AddOns/`。
 - **取回檔案**：每次登出或重新載入介面都會覆寫上一份。要留下某次的結果，就在登出後、再次登入前，先把 `WTF/Account/<帳號>/SavedVariables/YildunStorageProbe.lua` 複製出來。
+- **上次的資料沒有讀回時**：聊天視窗有一行以「Yildun Storage Probe：上次的資料：」開頭，後面是「階梯」與「樣本」兩份資料的狀態，讀回了就顯示 `present`。第一次載入時兩個都是 `nil`，是正常的；之後任一個還是 `nil`，表示上次的檔案沒有寫出或沒有讀回。這時不要登出或重新載入介面，先把上一項說的檔案複製出來，否則會被覆寫；找不到那個檔案，就表示沒有寫出。
 - **移除**：先關閉遊戲，刪掉 `Interface/AddOns/YildunStorageProbe/`，以及 `WTF/Account/<帳號>/SavedVariables/` 內的 `YildunStorageProbe.lua` 與 `YildunStorageProbe.lua.bak`（有的話）。
 
 ## 給其他插件使用
@@ -69,9 +71,13 @@ Armillary 魔獸世界插件組的開發除錯工具。它記下遊戲客戶端�
 
 ## 開發
 
-- **格式**：StyLua，設定見 `stylua.toml`；CI 以 `stylua --check` 檢查所有 Lua 檔。
-- **測試**：Lua 5.1 與 busted，在倉庫根目錄執行 `busted spec`。
-- **其他檢查**：CI 另外檢查 Lua 語法與 toc（`tools/`），以及授權標示（REUSE）。
+以下指令都在倉庫根目錄執行。
+
+- **格式**：StyLua，設定見 `stylua.toml`；檢查指令是 `git ls-files -z -- '*.lua' | xargs -0 stylua --check`。
+- **測試**：Lua 5.1 與 busted，`busted spec`。
+- **語法檢查**：`git ls-files -- '*.lua' | lua tools/CheckSyntax.lua`。
+- **toc 檢查**：`git ls-files -- '*.lua' | lua tools/CheckTOC.lua Yildun.toc spec/ tools/ probes/`；`YildunStorageProbe` 的 toc 另外檢查，指令見 `.github/workflows/ci.yml`。
+- **CI**：執行以上各項，另外檢查授權標示（REUSE）。
 
 ## License
 
