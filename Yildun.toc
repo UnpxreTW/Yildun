@@ -16,4 +16,5 @@ Probe/Registry.lua
 Scan/Identify.lua
 Scan/FormatSample.lua
 Probe/Login.lua
+Command.lua
 API.lua
