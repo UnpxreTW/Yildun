@@ -34,6 +34,9 @@ Registry.MAXIMUM_VARIANTS = 4
 ---表的「欄位名:型別」最多記幾項。
 Registry.MAXIMUM_KEYS = 64
 
+-- GetAddOnInfo 的前三個回傳是插件名、標題與說明。
+local ADDON_TEXT_RETURN_COUNT = 3
+
 local function isSecret(value)
 	local isSecretValue = private.lookup("issecretvalue")
 	if type(isSecretValue) == "function" then
@@ -159,6 +162,14 @@ function Registry.keepCode(_, value)
 		return true
 	end
 	return valueType == "string" and string.find(value, "^[A-Z_]+$") ~= nil
+end
+
+---GetAddOnInfo 用的 keepValue：不保存插件名、標題與說明，其餘同 `Registry.keepCode`。
+---@param index integer 回傳位置
+---@param value any
+---@return boolean
+function Registry.keepAddOnInformationCode(index, value)
+	return index > ADDON_TEXT_RETURN_COUNT and Registry.keepCode(index, value)
 end
 
 local function encodeKeptValue(keepValue, index, value)

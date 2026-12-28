@@ -162,6 +162,7 @@ describe("Identify", function()
 
 		it("清單為空時總數為 0，不呼叫另外兩個函式", function()
 			environment.addOns = {}
+			YildunScanDB.probes = {}
 			local addOnCount, loadedAddOns = Identify.collectLoadedAddOns()
 			assert.are.equal(0, addOnCount)
 			assert.are.same({}, loadedAddOns)
