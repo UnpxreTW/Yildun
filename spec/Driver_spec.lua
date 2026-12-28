@@ -66,6 +66,17 @@ describe("Driver", function()
 			assert.are.equal("addonLoaded", namespace.stageAtEvent)
 		end)
 
+		it("PLAYER_LOGIN 先到時，之後的 ADDON_LOADED 不把載入階段退回", function()
+			environment:fire("PLAYER_LOGIN")
+			assert.are.equal("login", Yildun.API.GetLoadStage())
+			assert.are.equal("files", namespace.stageAtEvent)
+			environment:fire("ADDON_LOADED", "Yildun")
+			assert.are.equal("login", Yildun.API.GetLoadStage())
+			assert.are.equal("login", namespace.stageAtEvent)
+			assert.are.equal(YildunScanDB, namespace.Store.database)
+			assert.is_table(YildunScanDB)
+		end)
+
 		it("自己的 ADDON_LOADED 接上存檔的資料表", function()
 			local saved = { formatVersion = namespace.FORMAT_VERSION, probes = { kept = {} } }
 			_G.YildunScanDB = saved

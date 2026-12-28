@@ -294,7 +294,10 @@ Driver.registerHandler("ADDON_LOADED", function(loadedName)
 	YildunScanDB = private.Store.attach(YildunScanDB)
 	-- 先留下事件抵達當下的階段，供之後登記的處理函式（載入實測項目）讀取。
 	private.stageAtEvent = private.loadStage
-	private.loadStage = "addonLoaded"
+	-- PLAYER_LOGIN 若已先到，維持較晚的階段，不退回。
+	if private.loadStage ~= "login" then
+		private.loadStage = "addonLoaded"
+	end
 end)
 
 Driver.registerHandler("PLAYER_LOGIN", function()
