@@ -37,6 +37,7 @@ jobs:
         run: git ls-files -- '*.lua' | lua tools/CheckSyntax.lua
       - name: toc 檢查
         run: |
-          git ls-files -- '*.lua' | lua tools/CheckTOC.lua Yildun.toc spec/ tools/
+          git ls-files -- '*.lua' | lua tools/CheckTOC.lua Yildun.toc spec/ tools/ probes/
+          git ls-files -- '*.lua' | lua tools/CheckTOC.lua probes/YildunStorageProbe/YildunStorageProbe.toc
       - name: 測試
         run: busted spec
