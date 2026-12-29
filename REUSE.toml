@@ -1,4 +1,4 @@
-# REUSE 設定：批次涵蓋無法掛 inline SPDX header 的設定與文件檔。
+# REUSE 設定：批次涵蓋無法掛 inline SPDX header 的設定檔、文件與圖檔。
 # 已掛 header 的 .lua 原始碼不在此列；授權全文見 LICENSES/Apache-2.0.txt。
 version = 1
 
@@ -10,6 +10,13 @@ path = [
 	"NOTICE",
 	"README.md",
 ]
+precedence = "aggregate"
+SPDX-FileCopyrightText = "2026 Unpxre (GitHub: UnpxreTW)"
+SPDX-License-Identifier = "Apache-2.0"
+
+# 插件圖示是自行繪製的。連線的方向依公開專案 ofrohn/d3-celestial（BSD-3-Clause）的星表座標計算；本倉庫沒有收錄該星表。
+[[annotations]]
+path = ["Media/Icon.tga"]
 precedence = "aggregate"
 SPDX-FileCopyrightText = "2026 Unpxre (GitHub: UnpxreTW)"
 SPDX-License-Identifier = "Apache-2.0"
