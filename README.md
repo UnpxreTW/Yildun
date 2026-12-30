@@ -1,84 +1,21 @@
-# Yildun
+<picture><source media="(prefers-color-scheme: dark)" srcset="docs/readme/intro-dark.svg"><img alt="Yildun. Developer tools for the Astrolabe World of Warcraft addon suite. Astrolabe 魔獸世界插件組的開發除錯工具。" src="docs/readme/intro-light.svg" width="100%" height="320"></picture>
 
-Astrolabe 魔獸世界插件組的開發除錯工具。它記下遊戲客戶端的版本資訊與基本行為，存進插件自己的存檔，供開發者比對不同版本的客戶端。同一份程式支援正式版與永恆版。
+## Install
 
-> 實驗性工具，給開發者使用。它不會改變遊戲畫面或玩法，一般遊玩不需要安裝。
+Experimental. Put this repository at `Interface/AddOns/Yildun/` in the game folder.
 
-## 裝了會做什麼
+## Use
 
-- **自動探測**：「探測」就是查詢上面說的版本資訊與基本行為，分成幾個階段，把結果記進存檔。進入世界 5 秒後，若目前的遊戲版本還沒有探測過，就自動做一次。一個畫格（畫面更新一次的時間）做不完時會分到後面的畫格繼續，可能短暫卡頓；戰鬥中不會開始，進行到一半遇到戰鬥也會暫停。
-- **載入時的紀錄**：Yildun 每次載入（登入遊戲或重新載入介面）時，另外記下登入過程的先後順序，以及遊戲怎麼回報 Yildun 的插件資訊。這是下面說的「實測項目」的一種。
-- **實測項目**：記下遊戲實際的行為，例如事件發生的先後、呼叫某個功能時怎麼回應，和探測結果分開保存。有的在載入時記，有的在探測時記；設計上也可以由指令觸發，目前還沒有這種。
-- **聊天視窗**：探測開始與完成時各印一行訊息。其他時候只有輸入指令才會印訊息。
+Yildun scans the client when it has no completed scan for the current game version. The scan starts five seconds after you enter the world, waits while you are in combat, and saves its result to Yildun's own SavedVariables. Nothing is sent to other players or external services.
 
-什麼時候會再自動探測：
+```
+/yildun               list the commands
+/yildun scan          scan again, replacing the last result
+/yildun scan status   show progress and results
+```
 
-- **不會**：同一個遊戲版本已經探測完成。探測的個別階段失敗也算完成。
-- **會**：遊戲改版後、上次沒有跑完，或讀不到遊戲版本。新結果會取代舊結果。
-- **次數**：每次載入至多自動探測一次；想再跑一次，用 `/yildun scan`。
-
-沒有設定選項或視窗。
-
-## 會存什麼資料
-
-資料只寫在這個插件的存檔裡，不會傳給其他玩家或外部服務。
-
-| 內容 | 說明 |
-|---|---|
-| 客戶端識別 | 遊戲的版本號、組建編號（build）等版本資訊、Lua 版本、語系、地區代號、可用的資料片等級、是否為測試版 |
-| 插件清單 | 插件總數，以及探測當下**已載入的插件名稱** |
-| 探測過程 | 開始與結束時間、各階段的結果與耗時、計時方式、錯誤訊息，以及少量 Yildun 自己的資訊（例如版本） |
-| 格式樣本 | 一組固定的數字與文字，用來確認遊戲內外的處理結果一致 |
-| 實測項目：載入順序 | 登入過程中兩個事件的先後 |
-| 實測項目：插件資訊 | 遊戲對 Yildun（載入時）與清單中第一個插件（探測時）回報的內容，**不含插件名、標題與說明** |
-
-實測項目記的是回報了幾項、各是什麼種類的值、是不是空的，以及其中的是非值、數字與大寫代碼；另外保留錯誤訊息、記錄過幾次，與至多 4 筆先前不同的結果。
-
-不存角色名、伺服器名、帳號、金錢、物品或信件。
-
-## 斜線指令
-
-| 指令 | 作用 |
-|---|---|
-| `/yildun` | 印出指令用法 |
-| `/yildun scan` | 清掉上次的探測結果並重新探測；實測項目的紀錄會保留。戰鬥中執行時，等脫離戰鬥才開始跑 |
-| `/yildun scan status` | 印出探測進度、各階段的結果與資料大小 |
-| `/yildun scan clear` | 中止探測並清空全部資料，**包含實測項目的紀錄** |
-| `/yildun has <路徑>` | 查某個遊戲函式或資料表存不存在，例 `/yildun has C_AddOns.GetAddOnInfo`；存在時印出它的種類，不存在時印 `nil` |
-| `/yildun probe <名稱>` | 執行由指令觸發的實測項目；目前沒有這類項目，會印出提示 |
-
-清空後，這次載入不會再自動探測；下次載入會重新探測並寫入資料。
-
-## 安裝與移除
-
-- **安裝**：把整個倉庫放進遊戲的 `Interface/AddOns/`，資料夾名稱要是 `Yildun`。
-- **移除**：先關閉遊戲，刪掉 `Interface/AddOns/Yildun/`。要連資料一起刪，再刪掉 `WTF/Account/<帳號>/SavedVariables/` 內的 `Yildun.lua` 與 `Yildun.lua.bak`（有的話）。
-
-## 寫檔實測插件
-
-`probes/YildunStorageProbe/` 是另一個獨立的插件，用來實測遊戲怎麼把存檔寫成檔案。它和 Yildun 分開安裝，只在實測時使用。
-
-- **做什麼**：每次載入時檢查上次寫下的資料有沒有完整讀回，再重新寫一份，並在聊天視窗印兩行訊息。
-- **寫什麼**：約 8 MiB 的固定測試資料，每次整份換新、不會累積；不含角色、伺服器或帳號資料。這些資料可能讓遊戲寫不出或讀不回存檔；它只寫在 `YildunStorageProbe` 自己的存檔，和 Yildun 的存檔分開。
-- **安裝**：把 `probes/YildunStorageProbe/` 整個資料夾複製到 `Interface/AddOns/`。
-- **取回檔案**：每次登出或重新載入介面都會覆寫上一份。要留下某次的結果，就在登出後、再次登入前，先把 `WTF/Account/<帳號>/SavedVariables/YildunStorageProbe.lua` 複製出來。
-- **上次的資料沒有讀回時**：聊天視窗有一行以「Yildun Storage Probe：上次的資料：」開頭，後面是「階梯」與「樣本」兩份資料的狀態，讀回了就顯示 `present`。第一次載入時兩個都是 `nil`，是正常的；之後任一個還是 `nil`，表示上次的檔案沒有寫出或沒有讀回。這時不要登出或重新載入介面，先把上一項說的檔案複製出來，否則會被覆寫；找不到那個檔案，就表示沒有寫出。
-- **移除**：先關閉遊戲，刪掉 `Interface/AddOns/YildunStorageProbe/`，以及 `WTF/Account/<帳號>/SavedVariables/` 內的 `YildunStorageProbe.lua` 與 `YildunStorageProbe.lua.bak`（有的話）。
-
-## 給其他插件使用
-
-`Yildun.API.GetLoadStage()` 回傳 Yildun 目前的載入階段：`"files"`（檔案都已執行）、`"addonLoaded"`（已收到自己的 `ADDON_LOADED`）或 `"login"`（已收到 `PLAYER_LOGIN`）。
-
-## 開發
-
-以下指令都在倉庫根目錄執行。
-
-- **格式**：StyLua，設定見 `stylua.toml`；檢查指令是 `git ls-files -z -- '*.lua' | xargs -0 stylua --check`。
-- **測試**：Lua 5.1 與 busted，`busted spec`。
-- **語法檢查**：`git ls-files -- '*.lua' | lua tools/CheckSyntax.lua`。
-- **toc 檢查**：`git ls-files -- '*.lua' | lua tools/CheckTOC.lua Yildun.toc spec/ tools/ probes/`；`YildunStorageProbe` 的 toc 另外檢查，指令見 `.github/workflows/ci.yml`。
-- **CI**：執行以上各項，另外檢查授權標示（REUSE）。
+The [full guide (in Traditional Chinese)](docs/README.zh-TW.md) covers what is stored, every command, removal, the storage test addon, the API and development.
 
 ## License
 
-Apache-2.0，見 `LICENSE` 與 `LICENSES/`（REUSE 佈局）。
+[Apache-2.0](LICENSE)

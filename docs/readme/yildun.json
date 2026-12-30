@@ -1,0 +1,3 @@
+{"name":"Yildun","height":320,
+"en":{"line":"Developer tools for the Astrolabe World of Warcraft addon suite.","points":["Records client version information and basic behavior, for offline diffing across Retail and Forever.","For addon developers. Not needed for normal play.","Experimental."]},
+"zh":{"line":"Astrolabe 魔獸世界插件組的開發除錯工具。","points":["記下遊戲客戶端的版本資訊與基本行為，供開發者離線比對正式版與永恆版。","給插件開發者使用，一般遊玩不需要安裝。","實驗性工具。"]}}

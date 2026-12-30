@@ -6,7 +6,9 @@ version = 1
 path = [
 	".gitignore",
 	"docs/CODEOWNERS",
+	"docs/README.zh-TW.md",
 	"docs/SECURITY.md",
+	"docs/readme/**",
 	"NOTICE",
 	"README.md",
 ]

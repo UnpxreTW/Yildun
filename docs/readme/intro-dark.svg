@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="100%" height="320">
+<title>Yildun</title>
+<style>.p{box-sizing:border-box;width:100%;height:320px;padding:30px 40px;border:1px solid #3d444d;border-radius:12px;background:#151b23;color:#9198a1;display:flex;flex-direction:column;justify-content:center;font:17px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif;overflow:hidden}
+.zh{font-family:-apple-system,BlinkMacSystemFont,"PingFang TC","Noto Sans TC","Microsoft JhengHei",sans-serif}
+.p b{display:block;font-size:38px;line-height:1.2;color:#f0f6fc}.p p{margin:8px 0 14px;font-size:21px;line-height:1.35;color:#f0f6fc}.p ul{margin:0;padding-left:20px}.p li{margin:6px 0}.p li::marker{color:#4cc2b8}
+@media(max-width:560px){.p{padding:20px;font-size:15px}.p b{font-size:28px}.p p{font-size:18px;margin:6px 0 10px}.p li{margin:4px 0}}
+.o{position:relative;width:100%;height:320px;overflow:hidden}
+.f{display:flex;flex-wrap:wrap;align-content:flex-start;width:8.6em;font:20px monospace}
+.k{flex:none;height:320px;white-space:nowrap;visibility:hidden}.k input{all:unset;font:20px monospace;letter-spacing:1em}
+.m{flex:none;width:1px;height:320px}.m .p{position:absolute;left:0}.m .en{margin-top:-320px}</style>
+<switch>
+<foreignObject systemLanguage="zh" width="100%" height="320"><div xmlns="http://www.w3.org/1999/xhtml"><div class="p zh" lang="zh-Hant-TW"><b>Yildun</b><p>Astrolabe 魔獸世界插件組的開發除錯工具。</p><ul><li>記下遊戲客戶端的版本資訊與基本行為，供開發者離線比對正式版與永恆版。</li><li>給插件開發者使用，一般遊玩不需要安裝。</li><li>實驗性工具。</li></ul></div></div></foreignObject>
+<foreignObject width="100%" height="320"><div xmlns="http://www.w3.org/1999/xhtml" class="o"><div class="f"><div class="k"><input type="submit"/><input type="reset"/></div><div class="m"><div class="p zh" lang="zh-Hant-TW"><b>Yildun</b><p>Astrolabe 魔獸世界插件組的開發除錯工具。</p><ul><li>記下遊戲客戶端的版本資訊與基本行為，供開發者離線比對正式版與永恆版。</li><li>給插件開發者使用，一般遊玩不需要安裝。</li><li>實驗性工具。</li></ul></div>
+<div class="p en" lang="en"><b>Yildun</b><p>Developer tools for the Astrolabe World of Warcraft addon suite.</p><ul><li>Records client version information and basic behavior, for offline diffing across Retail and Forever.</li><li>For addon developers. Not needed for normal play.</li><li>Experimental.</li></ul></div></div></div></div></foreignObject>
+</switch>
+</svg>
