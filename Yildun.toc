@@ -3,7 +3,7 @@
 
 ## Interface: 120107, 16001
 ## Title: Yildun
-## Notes: Armillary 開發用除錯工具：記錄客戶端的版本資訊與基本行為
+## Notes: Astrolabe 開發用除錯工具：記錄客戶端的版本資訊與基本行為
 ## Version: 0.0.1
 ## IconTexture: Interface\AddOns\Yildun\Media\Icon
 ## SavedVariables: YildunScanDB
