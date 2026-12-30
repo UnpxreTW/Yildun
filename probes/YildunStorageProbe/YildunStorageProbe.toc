@@ -3,7 +3,8 @@
 
 ## Interface: 120107, 16001
 ## Title: Yildun Storage Probe
-## Notes: 實測客戶端怎麼把 SavedVariables 寫入檔案；測試用，平時不安裝
+## Notes: Tests how the client writes SavedVariables to disk; for testing only, not needed for normal play
+## Notes-zhTW: 實測客戶端怎麼把 SavedVariables 寫入檔案；測試用，平時不安裝
 ## Version: 0.0.1
 ## SavedVariables: YildunStorageProbeLadder, YildunStorageProbeSample
 ## X-License: Apache-2.0
