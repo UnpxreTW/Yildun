@@ -1,4 +1,4 @@
-<picture><source media="(prefers-color-scheme: dark)" srcset="docs/readme/intro-dark.svg"><img alt="Yildun. Developer tools for the Astrolabe World of Warcraft addon suite. Astrolabe 魔獸世界插件組的開發除錯工具。" src="docs/readme/intro-light.svg" width="100%" height="320"></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="docs/readme/intro-dark.svg"><img alt="Yildun. World of Warcraft addon in the Astrolabe series. Client info, refreshed after every patch. Made for addon developers. For Retail and WoW Forever. 魔獸世界插件，Astrolabe 系列。遊戲改版後，自動更新底層紀錄。專為插件開發者準備。支援正式版與永恆版。" src="docs/readme/intro-light.svg" width="100%" height="240"></picture>
 
 ## Install
 

@@ -1,16 +1,203 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="100%" height="320">
+<svg xmlns="http://www.w3.org/2000/svg" width="100%" height="240">
 <title>Yildun</title>
-<style>.p{box-sizing:border-box;width:100%;height:320px;padding:30px 40px;border:1px solid #3d444d;border-radius:12px;background:#151b23;color:#9198a1;display:flex;flex-direction:column;justify-content:center;font:17px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif;overflow:hidden}
-.zh{font-family:-apple-system,BlinkMacSystemFont,"PingFang TC","Noto Sans TC","Microsoft JhengHei",sans-serif}
-.p b{display:block;font-size:38px;line-height:1.2;color:#f0f6fc}.p p{margin:8px 0 14px;font-size:21px;line-height:1.35;color:#f0f6fc}.p ul{margin:0;padding-left:20px}.p li{margin:6px 0}.p li::marker{color:#4cc2b8}
-@media(max-width:560px){.p{padding:20px;font-size:15px}.p b{font-size:28px}.p p{font-size:18px;margin:6px 0 10px}.p li{margin:4px 0}}
-.o{position:relative;width:100%;height:320px;overflow:hidden}
+<style><![CDATA[:root{color-scheme:dark;--page:#fff;--gh:#1f2328;--line:#d1d9e0;--pan:#f5f1e8;--rim:#cdbf9f;--nm:#6b4710;--tx:#2b2418;--li:#665c4b}
+*{box-sizing:border-box;margin:0;padding:0}.pg{font-family:-apple-system,system-ui,"Segoe UI","PingFang TC","Microsoft JhengHei","Noto Sans CJK TC","Noto Sans TC",sans-serif;-webkit-font-smoothing:antialiased}
+.wrap{width:min(758px,100% - 12px);margin:0 auto;padding:16px 0 1px}
+.box{--k:14px;--p:polygon(var(--k) 0,calc(100% - var(--k)) 0,100% var(--k),100% calc(100% - var(--k)),calc(100% - var(--k)) 100%,var(--k) 100%,0 calc(100% - var(--k)),0 var(--k));container-type:inline-size;position:relative;overflow:hidden;margin-bottom:16px;background:var(--rim);clip-path:var(--p);height:240px}
+.box:before{content:"";position:absolute;inset:1px;background:var(--pan);clip-path:var(--p)}
+.in{position:relative;display:grid;grid-template-columns:auto minmax(0,1fr);align-content:center;height:100%;padding:16px}
+.ic{display:block;width:64px;height:64px;margin-right:12px}
+.eb,.dt,.st{font-size:14px;line-height:20px;font-weight:400;color:var(--li)}
+.nm{font-size:32px;line-height:36px;font-weight:700;letter-spacing:-.01em;color:var(--nm)}
+.tag{font-size:16px;line-height:22px;font-weight:600;color:var(--tx);text-wrap:balance}
+.dt,.st{text-wrap:pretty}
+@container(min-width:430px){.ic{width:80px;height:80px;margin-right:16px}}
+@container(min-width:600px){.in{padding:32px 16px 32px 32px;grid-template-rows:1fr repeat(5,auto) 1fr}.ic{width:176px;height:176px;margin-right:24px;grid-row:1/-1;align-self:center}.eb,.nm,.tag,.dt,.st{grid-column:2}.eb{grid-row:2}.nm{grid-row:3}.tag{grid-row:4;line-height:24px}.dt{grid-row:5}.st{grid-row:6}}
+.eb{font-weight:600}.dt,.st{font-size:16px;line-height:22px}
+@container(max-width:599.9px){.ic{grid-row:1/span 2;align-self:center}.eb,.nm{grid-column:2}.eb{align-self:end}.nm{align-self:start}.tag,.dt,.st{grid-column:1/-1}.tag{margin-top:12px}}
+@container(max-width:299.9px){.in{padding:12px}.tag{margin-top:8px}}
+@container(min-width:600px){.tag{margin-top:16px}.dt,.st{line-height:24px}}
+:root{--page:#0d1117;--gh:#f0f6fc;--line:#3d444d;--pan:#14171d;--rim:#3a3428;--nm:#f0e2c0;--tx:#d9dbde;--li:#a3a9b2}
+.pg{width:100%;height:240px}
+.o{position:relative;width:100%;height:240px;overflow:hidden}
 .f{display:flex;flex-wrap:wrap;align-content:flex-start;width:8.6em;font:20px monospace}
-.k{flex:none;height:320px;white-space:nowrap;visibility:hidden}.k input{all:unset;font:20px monospace;letter-spacing:1em}
-.m{flex:none;width:1px;height:320px}.m .p{position:absolute;left:0}.m .en{margin-top:-320px}</style>
+.k{flex:none;height:240px;white-space:nowrap;visibility:hidden}.k input{all:unset;font:20px monospace;letter-spacing:1em}
+.m{flex:none;width:1px;height:240px}.m>.pg{position:absolute;left:0}.m>.en{margin-top:-240px}]]></style>
+<symbol id="art" viewBox="0 0 64 64">
+<defs>
+<linearGradient id="yb" x1="0" y1="0" x2="1" y2="1">
+<stop stop-color="#363237"/>
+<stop offset="1" stop-color="#2e2b30"/>
+</linearGradient>
+<radialGradient id="yg" gradientUnits="userSpaceOnUse" cx="32" cy="32" r="22">
+<stop stop-color="#c79a4a" stop-opacity=".62"/>
+<stop offset=".3" stop-color="#c79a4a" stop-opacity=".42"/>
+<stop offset=".62" stop-color="#c79a4a" stop-opacity=".12"/>
+<stop offset="1" stop-color="#c79a4a" stop-opacity="0"/>
+</radialGradient>
+<clipPath id="yc">
+<polygon points="9.80,5.40 54.20,5.40 58.60,9.80 58.60,54.20 54.20,58.60 9.80,58.60 5.40,54.20 5.40,9.80"/>
+</clipPath>
+<clipPath id="yo">
+<polygon points="7.20,1.00 56.80,1.00 63.00,7.20 63.00,56.80 56.80,63.00 7.20,63.00 1.00,56.80 1.00,7.20"/>
+</clipPath>
+</defs>
+<polygon points="6.00,0.00 58.00,0.00 64.00,6.00 64.00,58.00 58.00,64.00 6.00,64.00 0.00,58.00 0.00,6.00" fill="#0b0c0e"/>
+<g clip-path="url(#yo)">
+<polygon points="7.20,1.00 56.80,1.00 54.20,5.40 9.80,5.40" fill="#e2bd6c"/>
+<polygon points="56.80,1.00 63.00,7.20 58.60,9.80 54.20,5.40" fill="#8f6a2c"/>
+<polygon points="63.00,7.20 63.00,56.80 58.60,54.20 58.60,9.80" fill="#6b4a1c"/>
+<polygon points="63.00,56.80 56.80,63.00 54.20,58.60 58.60,54.20" fill="#4f3512"/>
+<polygon points="56.80,63.00 7.20,63.00 9.80,58.60 54.20,58.60" fill="#5c3f17"/>
+<polygon points="7.20,63.00 1.00,56.80 5.40,54.20 9.80,58.60" fill="#8a6528"/>
+<polygon points="1.00,56.80 1.00,7.20 5.40,9.80 5.40,54.20" fill="#c99f4f"/>
+<polygon points="1.00,7.20 7.20,1.00 9.80,5.40 5.40,9.80" fill="#f3d99a"/>
+<g stroke="#ffe9b4" stroke-width=".16" opacity=".38">
+<path d="M51.81 2.72L52.75 2.82"/>
+<path d="M16.80 1.68L19.14 4.50"/>
+<path d="M35.97 2.24L37.30 4.34"/>
+<path d="M61.01 14.84L61.17 16.19"/>
+<path d="M43.42 61.78L39.60 61.22"/>
+<path d="M19.39 61.15L17.58 61.74"/>
+<path d="M24.49 61.21L20.70 62.25"/>
+<path d="M27.65 60.83L25.34 59.26"/>
+<path d="M46.97 62.36L44.08 61.45"/>
+<path d="M1.53 54.77L4.13 51.21"/>
+<path d="M3.52 15.62L4.20 13.69"/>
+<path d="M4.43 28.60L2.63 25.68"/>
+<path d="M3.31 25.62L2.59 21.69"/>
+</g>
+<g stroke="#2a1b07" stroke-width=".24" opacity=".55">
+<path d="M31.01 4.23L32.84 2.81"/>
+<path d="M37.01 1.66L38.32 2.00"/>
+<path d="M38.92 4.87L42.90 2.40"/>
+<path d="M60.91 17.65L60.67 20.95"/>
+<path d="M60.67 26.91L60.89 30.18"/>
+<path d="M62.01 29.59L59.78 31.03"/>
+<path d="M60.10 49.48L61.90 53.21"/>
+<path d="M60.03 27.99L61.64 30.60"/>
+<path d="M23.26 59.63L22.06 60.36"/>
+<path d="M2.17 29.75L3.39 27.66"/>
+<path d="M3.43 25.48L2.94 23.72"/>
+</g>
+<g fill="#1c1206" opacity=".85">
+<polygon points="9.48,1.00 10.55,1.91 10.93,1.64 10.98,1.00"/>
+<polygon points="39.42,1.00 39.93,1.64 40.51,1.45 41.00,1.00"/>
+<polygon points="18.38,1.00 19.89,1.67 20.98,1.47 21.68,1.00"/>
+<polygon points="41.23,1.00 42.28,1.66 43.37,1.46 44.26,1.00"/>
+<polygon points="32.58,5.40 33.46,4.49 34.27,5.40"/>
+<polygon points="51.31,5.40 52.48,4.18 52.36,5.40"/>
+<polygon points="48.77,5.40 50.08,4.33 50.38,5.40"/>
+<polygon points="63.00,23.32 61.55,24.47 61.98,25.15 63.00,25.53"/>
+<polygon points="63.00,18.17 61.91,19.23 62.23,19.75 63.00,19.97"/>
+<polygon points="63.00,32.20 61.66,33.68 62.06,35.01 63.00,36.03"/>
+<polygon points="63.00,24.67 61.66,25.59 62.06,26.12 63.00,26.43"/>
+<polygon points="58.60,51.07 59.25,51.88 58.60,52.01"/>
+<polygon points="58.60,45.70 59.66,47.13 58.60,47.74"/>
+<polygon points="58.60,42.76 59.68,44.19 58.60,44.94"/>
+<polygon points="26.61,63.00 25.97,62.43 25.32,62.60 24.81,63.00"/>
+<polygon points="40.38,63.00 39.37,62.09 38.69,62.36 38.26,63.00"/>
+<polygon points="27.20,63.00 26.02,61.54 24.75,61.98 23.69,63.00"/>
+<polygon points="12.71,63.00 11.77,61.71 10.22,62.10 8.76,63.00"/>
+<polygon points="40.34,58.60 39.89,59.34 39.14,58.60"/>
+<polygon points="31.21,58.60 30.11,59.76 29.13,58.60"/>
+<polygon points="45.54,58.60 44.52,59.36 43.01,58.60"/>
+<polygon points="1.00,24.01 1.91,23.61 1.64,23.05 1.00,22.55"/>
+<polygon points="1.00,15.19 2.49,14.63 2.04,13.42 1.00,12.20"/>
+<polygon points="1.00,46.76 2.30,45.35 1.91,44.64 1.00,44.30"/>
+<polygon points="1.00,36.16 2.07,34.74 1.75,33.60 1.00,32.78"/>
+<polygon points="5.40,47.80 4.95,47.45 5.40,46.73"/>
+<polygon points="5.40,47.83 4.43,47.60 5.40,46.60"/>
+<polygon points="5.40,24.67 4.54,23.28 5.40,22.27"/>
+</g>
+<g stroke="#f6dfa6" stroke-width=".25" opacity=".7">
+<path d="M10.55 1.91L11.02 1.68"/>
+<path d="M39.93 1.64L40.58 1.48"/>
+<path d="M19.89 1.67L21.15 1.50"/>
+<path d="M42.28 1.66L43.51 1.50"/>
+<path d="M61.55 24.47L61.91 25.27"/>
+<path d="M61.91 19.23L62.18 19.85"/>
+<path d="M61.66 33.68L62.00 35.19"/>
+<path d="M61.66 25.59L62.00 26.22"/>
+<path d="M25.97 62.43L25.24 62.57"/>
+<path d="M39.37 62.09L38.58 62.32"/>
+<path d="M26.02 61.54L24.59 61.91"/>
+<path d="M11.77 61.71L10.07 62.03"/>
+<path d="M1.91 23.61L1.69 22.99"/>
+<path d="M2.49 14.63L2.12 13.31"/>
+<path d="M2.30 45.35L1.98 44.50"/>
+<path d="M2.07 34.74L1.80 33.43"/>
+</g>
+</g>
+<polygon points="7.35,1.25 56.65,1.25 62.75,7.35 62.75,56.65 56.65,62.75 7.35,62.75 1.25,56.65 1.25,7.35" fill="none" stroke="#ffe7ad" stroke-width=".35" opacity=".35"/>
+<polygon points="9.50,4.90 54.50,4.90 59.10,9.50 59.10,54.50 54.50,59.10 9.50,59.10 4.90,54.50 4.90,9.50" fill="none" stroke="#1a1005" stroke-width="1.1"/>
+<g clip-path="url(#yc)">
+<rect width="64" height="64" fill="url(#yb)"/>
+<circle cx="32" cy="32" r="22" fill="url(#yg)"/>
+<g stroke="#f6c062" stroke-width="1.5" opacity=".8">
+<path d="M32 32L45.96 -8.0"/>
+<path d="M32 32L27.39 72.0"/>
+</g>
+<path d="M39.16 32.00L39.01 32.00L38.58 32.05L37.91 32.18L37.06 32.44L36.11 32.87L35.15 33.48L34.26 34.26L33.48 35.15L32.87 36.11L32.44 37.06L32.18 37.91L32.05 38.58L32.00 39.01L32.00 39.16L32.00 39.01L31.95 38.58L31.82 37.91L31.56 37.06L31.13 36.11L30.52 35.15L29.74 34.26L28.85 33.48L27.89 32.87L26.94 32.44L26.09 32.18L25.42 32.05L24.99 32.00L24.84 32.00L24.99 32.00L25.42 31.95L26.09 31.82L26.94 31.56L27.89 31.13L28.85 30.52L29.74 29.74L30.52 28.85L31.13 27.89L31.56 26.94L31.82 26.09L31.95 25.42L32.00 24.99L32.00 24.84L32.00 24.99L32.05 25.42L32.18 26.09L32.44 26.94L32.87 27.89L33.48 28.85L34.26 29.74L35.15 30.52L36.11 31.13L37.06 31.56L37.91 31.82L38.58 31.95L39.01 32.00Z" fill="#fef5e6"/>
+<path d="M38.16 32.00L38.03 32.00L37.66 32.04L37.08 32.15L36.35 32.38L35.54 32.75L34.71 33.27L33.94 33.94L33.27 34.71L32.75 35.54L32.38 36.35L32.15 37.08L32.04 37.66L32.00 38.03L32.00 38.16L32.00 38.03L31.96 37.66L31.85 37.08L31.62 36.35L31.25 35.54L30.73 34.71L30.06 33.94L29.29 33.27L28.46 32.75L27.65 32.38L26.92 32.15L26.34 32.04L25.97 32.00L25.84 32.00L25.97 32.00L26.34 31.96L26.92 31.85L27.65 31.62L28.46 31.25L29.29 30.73L30.06 30.06L30.73 29.29L31.25 28.46L31.62 27.65L31.85 26.92L31.96 26.34L32.00 25.97L32.00 25.84L32.00 25.97L32.04 26.34L32.15 26.92L32.38 27.65L32.75 28.46L33.27 29.29L33.94 30.06L34.71 30.73L35.54 31.25L36.35 31.62L37.08 31.85L37.66 31.96L38.03 32.00Z" fill="#fff"/>
+<circle cx="32" cy="32" r="1.86" fill="#fff"/>
+</g>
+</symbol>
 <switch>
-<foreignObject systemLanguage="zh" width="100%" height="320"><div xmlns="http://www.w3.org/1999/xhtml"><div class="p zh" lang="zh-Hant-TW"><b>Yildun</b><p>Astrolabe 魔獸世界插件組的開發除錯工具。</p><ul><li>記下遊戲客戶端的版本資訊與基本行為，供開發者離線比對正式版與永恆版。</li><li>給插件開發者使用，一般遊玩不需要安裝。</li><li>實驗性工具。</li></ul></div></div></foreignObject>
-<foreignObject width="100%" height="320"><div xmlns="http://www.w3.org/1999/xhtml" class="o"><div class="f"><div class="k"><input type="submit"/><input type="reset"/></div><div class="m"><div class="p zh" lang="zh-Hant-TW"><b>Yildun</b><p>Astrolabe 魔獸世界插件組的開發除錯工具。</p><ul><li>記下遊戲客戶端的版本資訊與基本行為，供開發者離線比對正式版與永恆版。</li><li>給插件開發者使用，一般遊玩不需要安裝。</li><li>實驗性工具。</li></ul></div>
-<div class="p en" lang="en"><b>Yildun</b><p>Developer tools for the Astrolabe World of Warcraft addon suite.</p><ul><li>Records client version information and basic behavior, for offline diffing across Retail and Forever.</li><li>For addon developers. Not needed for normal play.</li><li>Experimental.</li></ul></div></div></div></div></foreignObject>
+<foreignObject systemLanguage="zh" width="100%" height="240">
+<div xmlns="http://www.w3.org/1999/xhtml">
+<div class="pg zh " lang="zh-Hant-TW">
+<div class="box" lang="zh-Hant-TW" style="margin: 0px; width: 100%;">
+<div class="in">
+<svg class="ic" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" viewBox="0 0 64 64">
+<use href="#art"/>
+</svg>
+<div class="eb">魔獸世界插件 · Astrolabe 系列</div>
+<h1 class="nm">Yildun</h1>
+<p class="tag">遊戲改版後，自動更新底層紀錄。</p>
+<p class="dt">專為插件開發者準備。</p>
+<p class="st">支援正式版與永恆版。</p>
+</div>
+</div>
+</div>
+</div>
+</foreignObject>
+<foreignObject width="100%" height="240">
+<div xmlns="http://www.w3.org/1999/xhtml" class="o">
+<div class="f">
+<div class="k"><input type="submit"/><input type="reset"/></div>
+<div class="m">
+<div class="pg zh " lang="zh-Hant-TW">
+<div class="box" lang="zh-Hant-TW" style="margin: 0px; width: 100%;">
+<div class="in">
+<svg class="ic" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" viewBox="0 0 64 64">
+<use href="#art"/>
+</svg>
+<div class="eb">魔獸世界插件 · Astrolabe 系列</div>
+<h1 class="nm">Yildun</h1>
+<p class="tag">遊戲改版後，自動更新底層紀錄。</p>
+<p class="dt">專為插件開發者準備。</p>
+<p class="st">支援正式版與永恆版。</p>
+</div>
+</div>
+</div>
+<div class="pg en " lang="en">
+<div class="box" lang="en" style="margin: 0px; width: 100%;">
+<div class="in">
+<svg class="ic" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" viewBox="0 0 64 64">
+<use href="#art"/>
+</svg>
+<div class="eb">World of Warcraft addon · Astrolabe series</div>
+<h1 class="nm">Yildun</h1>
+<p class="tag">Client info, refreshed after every patch.</p>
+<p class="dt">Made for addon developers.</p>
+<p class="st">For Retail and WoW Forever.</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</foreignObject>
 </switch>
 </svg>
